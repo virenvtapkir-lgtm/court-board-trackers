@@ -31,9 +31,16 @@ footer{margin-top:36px;font-size:13px;color:#5b5a55}
 <p class="top"><a href="index.html">Install</a> · <a href="guide.html">Quick guide</a> · <a href="note.html">Full note</a> · <a href="../">Both trackers</a></p>
 <h1>BHC Board Tracker: a note for colleagues</h1>
 <p>17 December 2026</p>
-<p>Created by <strong>Adv. Virendrasinh V. Tapkir</strong> · Version 1.4 · Preview for testing</p>
+<p>Created by <strong>Adv. Virendrasinh V. Tapkir</strong> · Version 1.5 · Preview for testing</p>
 <p>BHC Board Tracker turns a browser tab into a live board for your own matters at the Bombay High Court, now at all five benches: Bombay, Aurangabad, Nagpur, Goa and Kolhapur. For each matter it shows the item on board now, how many items are left before yours, around what time yours is likely to be reached, and the chance it will be reached today. This note replaces the earlier guide written for version 1.2.</p>
-<h2>What’s new in version 1.4</h2>
+<h2>What’s new in version 1.5</h2>
+<ul>
+<li><strong>Fixed-time matters.</strong> Times fixed in the cause list (“AT 4.00 P.M.” headings, remarks like “@5:30PM”, late lists) are read. The card says whether each one has been taken up, is due, or is running late.</li>
+<li><strong>Report from court.</strong> Tell the tracker what you see in court, such as the judge rising or the board being discharged, and the estimate changes at once.</li>
+<li><strong>Rising time.</strong> It learns when each judge actually rises, so courts that regularly sit late are estimated properly.</li>
+<li><strong>Hours per bench.</strong> The principal seat and the other benches have their own default hours.</li>
+</ul>
+<h2>Also new since version 1.2</h2>
 <ul>
 <li><strong>All benches.</strong> Pick your bench, or put the bench name in front of a matter to track several benches in one tab.</li>
 <li><strong>A bookmark that updates itself.</strong> Each click loads the latest version. Replace your old bookmark once; after that you never need to.</li>
@@ -93,7 +100,7 @@ footer{margin-top:36px;font-size:13px;color:#5b5a55}
 </tr>
 </tbody>
 </table></div>
-<p>The tracker fetches today’s cause lists for each bench itself. If it says it can’t, open <strong>Causelist → PDF Causelist</strong> for that bench, search today’s date, and click the bookmark on that page. Court hours, the production board time and the alert points can be changed under <strong>Edit matters</strong>.</p>
+<p>The tracker fetches today’s cause lists for each bench itself. If it says it can’t, open <strong>Causelist → PDF Causelist</strong> for that bench, search today’s date, and click the bookmark on that page. Court hours (kept separately for each bench), the production board time and the alert points can be changed under <strong>Edit matters</strong>.</p>
 <h2>The five benches</h2>
 <p>The High Court runs one website for all benches, and it shows one bench at a time. The tracker switches the site to each bench you track as it reads the boards. While it runs, other tabs of the same browser may show whichever bench it read last; use a different browser for ordinary browsing if that gets in the way.</p>
 <div class="tbl"><table>
@@ -133,6 +140,7 @@ footer{margin-top:36px;font-size:13px;color:#5b5a55}
 </tbody>
 </table></div>
 <p>If you mostly practise at one bench, pick it once in the <strong>Bench</strong> box and type matters without the prefix. Use the prefix only for the odd matter elsewhere.</p>
+<p><strong>Court hours.</strong> The principal seat defaults to 11:00–5:00 with lunch 2:00–3:00. The other benches default to 10:30–4:30 with lunch 1:30–2:30. <strong>Edit matters</strong> changes the hours for the bench picked there only.</p>
 <h2>Reading the tracker</h2>
 <p>Each matter gets its own card: the court room (and bench), the item on board now, your item, and the items left. The tab title shows every count at a glance, e.g. <code>34:12 · 25A:4</code>.</p>
 <div class="tbl"><table>
@@ -176,6 +184,8 @@ footer{margin-top:36px;font-size:13px;color:#5b5a55}
 <p><strong>What the court is on now.</strong> Under the numbers, each card says whether the court is on its regular board, a <strong>kept-back</strong> item, an item taken <strong>out of turn</strong>, the <strong>production board</strong> or the <strong>supplementary board</strong>. Items left are counted from the regular position, so an out-of-turn item doesn’t make your matter look passed.</p>
 <p><strong>Production board.</strong> Items numbered from 501 (shown on the board as 5xx). It is taken up at 3:00 PM by default; change the time under <strong>Edit matters</strong> if your court takes it earlier or later. If its list is uploaded during the day, the tracker picks it up by itself.</p>
 <p><strong>Court messages.</strong> Messages on the board for your court rooms are shown as written and read for discharges (“rest of the board discharged”, “Sr. 12 to 15 discharged”) and sitting times (“will assemble at 3 pm”). Discharged items are left out of the count and the estimate. The notes printed at the top of the cause list, such as a judge not sitting or a board being transferred, are shown too.</p>
+<p><strong>Fixed-time matters.</strong> Times fixed in the cause list are read: “AT 4.00 P.M.” headings inside a court’s list, remarks like “@5:30PM”, and late lists. The card has a <strong>Fixed-time matters</strong> line saying whether each one has been taken up, is due, or is not taken up yet (15 minutes or more late). If your own matter is fixed, the card counts down to that time and doesn’t call it passed while the board moves on.</p>
+<p><strong>Report from court.</strong> Each card has a <strong>Report from court</strong> panel. Tap what you see: judge has risen for the day, short break, taking kept-back matters, board discharged, not sitting today, sitting late, or taking matters out of turn. You can also type a note in your own words, e.g. “except Sr. 3 board discharged”. Your counts and the likely time change at once and the report lasts for the day. Tick the box to also send it to the author; only the court, the judge and what you report are sent, never your matters.</p>
 <p><strong>The matters ahead.</strong> Open the card’s list for your case number and parties, and every matter listed before yours, grouped by section (part-heard, directions, circulation and so on), with connected matters counted.</p>
 <h2>How the likely time and chance are worked out</h2>
 <p>When your matter is more likely than not to be reached today, the card leads with the time and a likely window, e.g. <em>Likely reached around 3:40 PM (in about 1 h 20 min)</em>, then the chance. Each cause-list section starts with a typical time per matter and a chance of a long hearing:</p>
@@ -251,7 +261,7 @@ footer{margin-top:36px;font-size:13px;color:#5b5a55}
 </tr>
 </tbody>
 </table></div>
-<p>Connected matters add a little time. Once the court has been moving for a while, the times are rescaled to that court’s actual pace today. The tracker then runs 1,500 simulations of the matters ahead against the sitting time left (10:30–1:30 and 2:30–4:30 by default), and allows for the production board taking time in the afternoon. Treat the figures as a guide: one long argument ahead of you can change the picture quickly.</p>
+<p>Connected matters add a little time. Once the court has been moving for a while, the times are rescaled to that court’s actual pace today. The tracker then runs 1,500 simulations of the matters ahead against the sitting time left at that bench, and allows for the production board taking time in the afternoon. It also learns when each judge actually rises: your browser keeps the last 20 sitting days, the estimate uses that judge’s usual rising time, and a court still moving late is taken to be sitting on. Treat the figures as a guide: one long argument ahead of you can change the picture quickly.</p>
 <h2>Feedback</h2>
 <p>Use the <strong>Feedback</strong> box at the bottom of the <a href="index.html">install page</a> for wrong counts, a bench or court it reads wrongly, setup trouble or ideas. Only the author can read what you send.</p>
 <p>No sign-in is needed.</p>
@@ -261,7 +271,7 @@ footer{margin-top:36px;font-size:13px;color:#5b5a55}
 <li><strong>Production board.</strong> At your bench, around what time is the production board usually taken up? Is 3:00 PM a fair default?</li>
 <li><strong>Supplementary numbering.</strong> Nagpur has some supplementary lists numbered from 101. Do any other benches number differently from 901?</li>
 <li><strong>Kept-back items.</strong> When are kept-back items usually called again at your bench?</li>
-<li><strong>Sitting hours.</strong> Are 10:30–1:30 and 2:30–4:30 right for your bench?</li>
+<li><strong>Sitting hours.</strong> Is 10:30–4:30 with lunch 1:30–2:30 right for your bench?</li>
 <li><strong>Court messages.</strong> Are there messages your courts post that the tracker should read but doesn’t?</li>
 </ol>
 <h2>Licence, privacy and limits</h2>
