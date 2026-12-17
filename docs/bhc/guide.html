@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BHC Board Tracker · quick guide</title>
+<meta name="description" content="Set up and use the Bombay High Court board tracker in two minutes, on a computer or a phone.">
+<meta property="og:title" content="BHC Board Tracker · quick guide">
+<meta property="og:description" content="Set up and use the Bombay High Court board tracker in two minutes, on a computer or a phone.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f3ef;color:#1c1c1a;line-height:1.6;font-size:17px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;line-height:1.25;letter-spacing:-.015em;margin:0 0 6px}
+h2{font-size:20px;margin:30px 0 8px;padding-top:14px;border-top:1px solid #dedbd2}
+a{color:#1f5fa8}
+code{background:#e9e6dd;border-radius:4px;padding:1px 5px;font-size:.92em;word-break:break-word}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{border:1px solid #dedbd2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#efede6}
+.top{font-size:14px;color:#5b5a55;margin:0 0 18px}
+.btn{display:inline-block;background:#1c1c1a;color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;margin:4px 8px 4px 0;font-size:15px}
+li{margin:4px 0}
+footer{margin-top:36px;font-size:13px;color:#5b5a55}
+@media (max-width:560px){body{font-size:16px} h1{font-size:23px} table{font-size:14px}}
+</style>
+</head>
+<body><div class="wrap">
+<p class="top"><a href="index.html">Install</a> · <a href="guide.html">Quick guide</a> · <a href="note.html">Full note</a> · <a href="../">Both trackers</a></p>
+<h1>BHC Board Tracker: quick guide</h1>
+<p>17 December 2026</p>
+<p>BHC Board Tracker watches the Bombay High Court display board for your matters at all five benches (Bombay, Aurangabad, Nagpur, Goa and Kolhapur). It tells you how many items are left before yours, around what time you are likely to be reached, and alerts you as your item gets close. Version 1.4, created by <strong>Adv. Virendrasinh V. Tapkir</strong>, preview for testing.</p>
+<h2>1. Set it up once</h2>
+<ol>
+<li>Open the <a href="index.html">install page</a> in Chrome on your computer.</li>
+<li>Drag the <strong>BHC Tracker</strong> button to your bookmarks bar. Press Ctrl+Shift+B (⌘+Shift+B on a Mac) if you can’t see the bar.</li>
+<li>That’s it. The bookmark updates itself: each click loads the latest version, so you never add it again.</li>
+</ol>
+<p><strong>Had a BHC Tracker bookmark before 17 December 2026?</strong> Replace it once with the new one (drag the new button over, or paste the new code into your old bookmark). After that, updates come by themselves.</p>
+<p><strong>On a phone:</strong> on the install page tap <strong>Copy bookmark code</strong>. Bookmark any page, then edit that bookmark: name it <strong>BHC Tracker</strong> and paste the code in place of its address. To run it, open bombayhighcourt.gov.in, then type BHC Tracker in the address bar (Android) or tap it in Bookmarks (iPhone). Keep the screen on: phones pause pages in the background.</p>
+<h2>2. Use it on a court day</h2>
+<ol>
+<li>Open any page of <strong>bombayhighcourt.gov.in</strong> and click the <strong>BHC Tracker</strong> bookmark.</li>
+<li>Pick your <strong>Bench</strong>.</li>
+<li>Type your matters, one per line: the judge’s name and your item number. Click <strong>Save and track</strong>.</li>
+<li>Keep the tab open. Turn on <strong>Sound</strong> and <strong>Desktop alerts</strong> if you’ll be in another tab or court.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>You type</th>
+<th>It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Milind Jadhav 70</code></td>
+<td>Item 70 before Milind Jadhav J. Any part of the name works, and spelling slips are fine</td>
+</tr>
+<tr>
+<td><code>Pooniwalla 27 \| Gaikwad CRA</code></td>
+<td>Anything after | is your own note</td>
+</tr>
+<tr>
+<td><code>Jadhav 70 @ Dige</code></td>
+<td>Another judge is taking Jadhav J’s board today</td>
+</tr>
+<tr>
+<td><code>Kolhapur: Brahme 15</code></td>
+<td>A matter at another bench. Start the line with the bench name and a colon</td>
+</tr>
+<tr>
+<td><code>Nagpur: Kilor 111</code></td>
+<td>One tab can track several benches at once</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tracker fetches the day’s cause lists by itself. If it says it can’t, open <strong>Causelist → PDF Causelist</strong> for that bench, search today’s date, and click the bookmark on that page.</p>
+<h2>3. What it shows</h2>
+<ul>
+<li><strong>Items left</strong> before yours, also in the tab title (e.g. <code>34:12 · 25A:4</code>).</li>
+<li><strong>Likely time</strong> you’ll be reached, and the <strong>chance of being reached today</strong>. It uses the sections ahead of you, the court’s pace today and the sitting time left. Court hours default to 10:30–1:30 and 2:30–4:30; change them under <strong>Edit matters</strong>.</li>
+<li><strong>What the court is on now:</strong> the regular board, a <strong>kept-back</strong> item, an item <strong>out of turn</strong>, the <strong>production board</strong> (501 onwards, from 3 PM by default) or the <strong>supplementary board</strong> (901 onwards). Out-of-turn items don’t make your matter look passed.</li>
+<li><strong>Court messages</strong> for your courts, read for discharges (“rest of the board discharged”) and sitting times, plus the notes at the top of the cause list.</li>
+<li>The <strong>matters ahead of yours</strong>, with case numbers and parties.</li>
+</ul>
+<p>It is not an official tool. Always confirm the position in court.</p>
+<h2>4. Tell me what’s wrong</h2>
+<p>Use the <strong>Feedback</strong> box at the bottom of the <a href="index.html">install page</a>. It opens WhatsApp with your note filled in, ready to send to the author.</p>
+<p>© 2026 Adv. Virendrasinh V. Tapkir. All rights reserved. Shared with colleagues for testing, for tracking your own matters only. Runs in your own browser; your matters are never sent anywhere.</p>
+<footer>Not an official tool of the High Court. Always confirm the position in court.</footer>
+</div></body>
+</html>

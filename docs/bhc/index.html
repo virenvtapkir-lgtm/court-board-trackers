@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BHC Board Tracker · install</title>
+<meta property="og:title" content="BHC Board Tracker · install">
+<meta property="og:description" content="Track your matters on the Bombay High Court display boards (Bombay, Aurangabad, Nagpur, Goa, Kolhapur) and get alerted as your item gets close.">
+<meta property="og:type" content="website">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f3ef;color:#1c1c1a;line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 22px 60px}
+  h1{font-size:28px;letter-spacing:-.015em;margin:0 0 6px}
+  .lede{font-size:16px;color:#4a4945;margin:0 0 26px}
+  .by{font-size:14px;color:#6b6a65;margin:0 0 12px}
+  .lic{font-size:12.5px;color:#4a4945;background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:12px 14px;margin:16px 0}
+  .card{background:#fff;border:1px solid #e3e0d8;border-radius:14px;padding:20px 22px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 10px}
+  ol,ul{margin:0;padding-left:20px}
+  li{margin:6px 0}
+  .bm{display:inline-block;background:#1c1c1a;color:#fff;text-decoration:none;font-weight:650;font-size:15px;padding:11px 18px;border-radius:10px;cursor:grab}
+  .bm:active{cursor:grabbing}
+  .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
+  .hint{font-size:13px;color:#6b6a65}
+  button{font:inherit;font-size:14px;border:1px solid #cfccc4;background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:#f3f1ec;border-radius:5px;padding:1px 5px}
+  pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:#f3f1ec;border-radius:8px;padding:10px 12px;margin:8px 0;white-space:pre-wrap}
+  .small{font-size:13px;color:#6b6a65}
+  #ok{font-size:13px;color:#2d6a3e;margin-left:6px}
+  button.ghost{background:transparent;color:inherit;border:1px solid #cfccc4}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BHC Board Tracker</h1>
+  <p class="by">Created by <b>Adv. Virendrasinh V. Tapkir</b> · preview for testing</p>
+  <p class="lede">Watches the Bombay High Court display boards (Bombay, Aurangabad, Nagpur, Goa and Kolhapur) for your matters, shows how many items are left before yours, lists the cause-list matters ahead of you, and alerts you as your item gets close.</p>
+
+  <p class="small" style="margin:0 0 14px">New here? Read the <a href="guide.html">quick guide</a> (2 minutes) or the <a href="note.html">full note</a>.</p>
+  <div class="card">
+    <h2>1. Install (once)</h2>
+    <p class="small" style="margin:0 0 4px"><b>Updates itself.</b> Set the bookmark up once: each time you click it, it loads the latest version of the tracker. You never need to add it again.</p>
+    <div class="row">
+      <a class="bm" id="bm" href="javascript:(async()%3D%3E%7Bconst%20t%3D'bhcTrackerCode'%2Ce%3Dt%3D%3E'string'%3D%3Dtypeof%20t%26%26t.startsWith('%2F*!%20BHC%20Board%20Tracker')%2Cr%3Dasync%20t%3D%3E%7Bconst%20r%3Dnew%20t.AbortController%2Co%3DsetTimeout(()%3D%3Er.abort()%2C12e3)%3Btry%7Bconst%20o%3Dawait%20t.fetch('https%3A%2F%2Fraw.githubusercontent.com%2Fvirenvtapkir-lgtm%2Fcourt-board-trackers%2Fmain%2Fbhc-tracker.js'%2C%7Bcache%3A'no-store'%2Csignal%3Ar.signal%7D)%3Bif(!o.ok)throw%20Error(o.status)%3Bconst%20a%3Dawait%20o.text()%3Bif(!e(a))throw%20Error('bad')%3Breturn%20a%7Dfinally%7BclearTimeout(o)%7D%7D%3Blet%20o%3Btry%7Bo%3Dawait%20r(window)%7Dcatch(t)%7Btry%7Bconst%20t%3Ddocument.createElement('iframe')%3Bt.style.display%3D'none'%2Ct.src%3D'%2Frobots.txt%3Ftracker'%2Cdocument.documentElement.appendChild(t)%2Cawait%20new%20Promise((e%2Cr)%3D%3E%7Bt.onload%3De%2CsetTimeout(r%2C8e3)%7D)%3Btry%7Bo%3Dawait%20r(t.contentWindow)%7Dfinally%7Bt.remove()%7D%7Dcatch(t)%7B%7D%7Dif(o)try%7BlocalStorage.setItem(t%2Co)%7Dcatch(t)%7B%7Delse%20try%7Bo%3DlocalStorage.getItem(t)%7Dcatch(t)%7B%7Dif(!e(o))return%20void%20alert('BHC%20Tracker%3A%20couldn%5C't%20load%20the%20tracker.%20Check%20your%20internet%20connection%20and%20try%20again.')%3Bconst%20a%3Ddocument.createElement('script')%3Ba.textContent%3Do%2C(document.head%7C%7Cdocument.documentElement).appendChild(a)%2Ca.remove()%7D)()%3B" onclick="document.getElementById('dh').hidden=false;return false;">BHC Tracker</a>
+      <span class="hint">← drag this button to your Chrome bookmarks bar</span>
+    </div>
+    <p class="hint" id="dh" hidden>Don't click it here: drag it to your bookmarks bar. Then open bombayhighcourt.gov.in and click the bookmark there.</p>
+    <p class="small">Can't see the bookmarks bar? Press <code>Ctrl+Shift+B</code> (Windows) or <code>⌘+Shift+B</code> (Mac).
+      Or create the bookmark by hand: copy the code below, add a new bookmark named <b>BHC Tracker</b>, and paste the code as its URL.</p>
+    <div class="row"><button id="copy">Copy bookmark code</button><span id="ok"></span></div>
+    <p class="small"><b>Already have a BHC Tracker bookmark from before?</b> Replace it with this one once (drag the new button, or paste the new code into your old bookmark). After that, updates come by themselves.</p>
+  </div>
+
+  <div class="card">
+    <h2>On a phone</h2>
+    <p class="small" style="margin:0 0 8px">The tracker works on phones and the cards stack to fit the screen. You can't drag a button on a phone, so set the bookmark up by hand once:</p>
+    <ol>
+      <li>On this page, tap <b>Copy bookmark code</b> above.</li>
+      <li><b>Android (Chrome):</b> bookmark any page with the ☆ in the ⋮ menu, then open <b>Bookmarks</b>, edit that bookmark, name it <b>BHC Tracker</b>, and paste the code in place of its address.<br>
+        <b>iPhone (Safari):</b> bookmark any page with the share button → <b>Add Bookmark</b>, then open <b>Bookmarks</b> → <b>Edit</b>, tap it, name it <b>BHC Tracker</b>, and paste the code in place of its address.</li>
+      <li>To run it: open any page of bombayhighcourt.gov.in. On Android, type <b>BHC Tracker</b> in the address bar and tap the bookmark that shows up. On iPhone, open <b>Bookmarks</b> and tap <b>BHC Tracker</b>.</li>
+    </ol>
+    <p class="small" style="margin:8px 0 0">With no internet signal, the bookmark runs the last version it saved on your phone. Keep the screen on with the tracker open: phones pause pages in the background or when the screen locks, so it only updates and beeps or vibrates while it is on screen. Desktop alerts don't work on phones.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Use it on a court day</h2>
+    <ol>
+      <li>Open any page of <b>bombayhighcourt.gov.in</b> and click the <b>BHC Tracker</b> bookmark. The page turns into your tracker.</li>
+      <li>Pick your <b>Bench</b> (Bombay, Aurangabad, Nagpur, Goa or Kolhapur). It starts on the bench the site was showing.</li>
+      <li>Type your matters, one per line: the judge's name and your item number. Then click <b>Save and track</b>. The tracker fetches today's cause lists itself.
+        <pre>Milind Jadhav 70
+Rajesh Patil 54 | Gaikwad CRA
+Pooniwalla 27</pre>
+        Any part of the judge's name works, and spelling slips like "Pooniwala" are fine. For a division bench, type either judge. Anything after <b>|</b> is your own note.
+        If a judge isn't sitting and another bench is taking the board (see the cause list notes or <b>Causelist → Leave Note</b>), add <b>@</b> and that judge: <code>Jadhav 70 @ Dige</code>.
+        For a matter at another bench, start the line with that bench and a colon: <code>Kolhapur: Brahme 15</code>, <code>Nagpur: Kilor 111</code>. One tab can track several benches.</li>
+      <li>Keep the tab open. Turn on <b>Sound</b> and <b>Desktop alerts</b> if you want to be alerted while you're in another tab or another court.</li>
+    </ol>
+    <p class="small">If the cause lists can't be fetched (the tracker says so), open <b>Causelist → PDF Causelist</b> for that bench, search today's date, and click the bookmark on that page.</p>
+  </div>
+
+  <div class="card">
+    <h2>What you see</h2>
+    <ul>
+      <li>For each matter: the court room (and bench), the item on board now, your item, and the items left. The tab title shows the same counts, for example <code>34:12 · 25A:4</code>.</li>
+      <li>Your case number and parties, and every matter listed before yours, grouped by section (part-heard, directions, circulation and so on), with connected matters counted.</li>
+      <li>Around what time your matter is likely to be reached and in how long (with a likely window), and a <b>chance of being reached today</b>, worked out from the sections ahead of you (orders and directions move fast, part-heard matters slowly), connected matters, the court's actual pace today, and the sitting time left. Court hours default to 10:30–1:30 and 2:30–4:30 and can be changed under <b>Edit matters</b>.</li>
+      <li>How many matters are on the court's <b>supplementary board</b> (901 onwards, or 101 onwards on some Nagpur lists) and any <b>production board</b> (501 onwards). The production board is taken up at 3:00 PM by default, and this can be changed. A production list uploaded during the day is picked up by itself.</li>
+      <li>What the court is on now: the regular board, a <b>kept-back</b> item, an item taken <b>out of turn</b>, the production board or the supplementary board. Items left are counted from the regular position, so an out-of-turn item doesn't make your matter look passed. If your item is kept back, you're told to be ready when the court starts on kept-back items.</li>
+      <li>Court messages for your court rooms, read for discharges ("rest of the board discharged", "Sr. 12 to 15 discharged") and sitting times, and the notes printed at the top of the cause list, such as a judge not sitting or a board being transferred.</li>
+    </ul>
+  </div>
+
+  <!-- FEEDBACK:START (public copy: WhatsApp) -->
+<style>
+  #fb textarea,#fb input,#fb select{font:inherit;font-size:16px;width:100%;border:1px solid #cfccc4;border-radius:8px;padding:8px 10px;background:#fff;color:#1c1c1a}
+  #fb textarea{min-height:96px;resize:vertical}
+  #fb label{display:block;font-size:13px;color:#4a4945;margin:10px 0 4px}
+  #fb .fbrow{display:flex;gap:10px;flex-wrap:wrap}
+  #fb .fbrow>div{flex:1 1 200px}
+  #fbmsg{font-size:13px;margin-left:8px}
+</style>
+<div class="card" id="fb" data-page="BHC">
+  <h2>Feedback</h2>
+  <p class="small" style="margin:0 0 4px">Found a problem, a court it reads wrongly, or something you'd like it to do? Write it here and tap <b>Send on WhatsApp</b>. WhatsApp opens with your note filled in: pick the author (the colleague who sent you this link) and send.</p>
+  <div class="fbrow">
+    <div><label for="fbkind">What is it about?</label>
+      <select id="fbkind"><option>Something is wrong</option><option>A suggestion</option><option>Install or setup trouble</option><option>Other</option></select></div>
+    <div><label for="fbwho">Your name (optional)</label><input id="fbwho" maxlength="120" autocomplete="name"></div>
+  </div>
+  <label for="fbtext">Your feedback</label>
+  <textarea id="fbtext" maxlength="3000" placeholder="E.g. the date, court number, item number and what the tracker showed against what happened."></textarea>
+  <div class="row"><button id="fbsend" type="button">Send on WhatsApp</button> <button id="fbcopy" type="button" class="ghost">Copy note</button><span id="fbmsg" role="status"></span></div>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), page = $('fb').dataset.page;
+  const note = () => { const t = $('fbtext').value.trim(); if (!t) { $('fbmsg').textContent = 'Please write something first.'; return null; }
+    const w = $('fbwho').value.trim(); return '[' + page + ' tracker feedback] ' + $('fbkind').value + (w ? ' from ' + w : '') + ':\n' + t; };
+  $('fbsend').onclick = () => { const n = note(); if (n) location.href = 'https://wa.me/?text=' + encodeURIComponent(n); };
+  $('fbcopy').onclick = async () => { const n = note(); if (!n) return; try { await navigator.clipboard.writeText(n); $('fbmsg').textContent = 'Copied. Paste it in a message to the author.'; } catch (e) { $('fbmsg').textContent = 'Could not copy; select the text and copy it.'; } };
+})();
+</script>
+<!-- FEEDBACK:END -->
+<div class="lic"><b>Preview for testing. © 2026 Adv. Virendrasinh V. Tapkir. All rights reserved.</b> This page and the tracker are shared with colleagues for testing only. They are licensed solely for tracking your own matters and may not be copied, modified, reverse-engineered, de-obfuscated, sold or passed on, in whole or in part, without the author's prior written permission. Please send feedback and problems to the author.</div>
+  <p class="small">Runs entirely in your own browser. Each time you click the bookmark it downloads the latest tracker from <a href="https://github.com/virenvtapkir-lgtm/court-board-trackers">github.com/virenvtapkir-lgtm/court-board-trackers</a> and keeps a copy in your browser; after that it talks only to bombayhighcourt.gov.in. Your matters are never sent anywhere.
+    Your matters are saved only in your browser for the day. Not an official tool: always confirm the position in court.
+    Works for the Principal Seat (Bombay) and the Aurangabad, Nagpur, Goa and Kolhapur benches. While it runs, the site in that browser is switched to the benches you track. Version 1.4, updates itself.</p>
+</div>
+<script>
+  const code = document.getElementById('bm').getAttribute('href');
+  document.getElementById('copy').onclick = async () => {
+    const ok = document.getElementById('ok');
+    try { await navigator.clipboard.writeText(code); ok.textContent = 'Copied.'; }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok.textContent = 'Copied.'; } catch (e2) { ok.textContent = 'Copy failed. Select and copy by hand.'; }
+      t.remove();
+    }
+  };
+</script>
+</body>
+</html>
