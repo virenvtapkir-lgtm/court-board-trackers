@@ -89,9 +89,11 @@ Jasmeet Singh R5</pre>
       <li>For each matter: the court, the item on board now, your item, and the items still to be called before yours. The tab title shows the same counts, for example <code>3:12 · 45:4</code>.</li>
       <li>What the item on board is: in turn, a <b>supplementary-list</b> item, a <b>passed-over item called again</b>, an item from the regular or finals list, or one <b>taken out of turn</b>. The count of items left follows what the court is actually doing.</li>
       <li>What the court has done today, from the board's own record: items over (with how many were supplementary, recalled after pass-over, or out of turn), the items <b>passed over</b> that may come back, and whether your own item was passed over.</li>
-      <li>Around what time your matter is likely to be reached and in how long. If it may not be reached today, the <b>chance of being reached</b>, worked out from the sections ahead of you, the court's actual pace today, and the sitting time left. Court hours default to 10:30–1:30 and 2:30–4:30 and can be changed under <b>Edit matters</b>.</li>
+      <li>Around what time your matter is likely to be reached and in how long. If it may not be reached today, the <b>chance of being reached</b>, worked out from the sections ahead of you, the court's actual pace today, and the sitting time left. It also learns when each judge usually rises. Court hours default to 10:30–1:30 and 2:30–4:30 and can be changed under <b>Edit matters</b>.</li>
       <li>The board's own signals: <b>X</b> (board exhausted) and <b>*</b> (not in session) are explained in words. Listing notices that name your judge (for example a judge not holding court, or a bench being reconstituted) are shown on the card, along with the notes printed at the top of the court's cause list and its VC link.</li>
       <li>Your case number and parties, and every matter still to be called before yours, grouped by section.</li>
+      <li><b>Fixed-time matters</b> (e.g. "AT 4.00 P.M." or "@5:30PM" in the cause list): whether each one has been taken up, is due, or is running late. If your own matter is fixed, the card counts down to its time.</li>
+      <li><b>Report from court:</b> tap what you see in court (judge has risen, short break, taking passed-over matters, board discharged, not sitting, sitting late, out of turn) or type a note, and your counts and likely time change at once. Tick the box to also send it to the author: only the court, judge and what you report are sent.</li>
     </ul>
   </div>
 
@@ -146,7 +148,7 @@ Jasmeet Singh R5</pre>
   <div class="lic"><b>Preview for testing. © 2026 Adv. Virendrasinh V. Tapkir. All rights reserved.</b> This page and the tracker are shared with colleagues for testing only. They are licensed solely for tracking your own matters and may not be copied, modified, reverse-engineered, de-obfuscated, sold or passed on, in whole or in part, without the author's prior written permission. Please send feedback and problems to the author.</div>
   <p class="small">Runs entirely in your own browser. Each time you click the bookmark it downloads the latest tracker from <a href="https://github.com/virenvtapkir-lgtm/court-board-trackers">github.com/virenvtapkir-lgtm/court-board-trackers</a> and keeps a copy in your browser; after that it talks only to delhihighcourt.nic.in. Your matters are never sent anywhere.
     Your matters are saved only in your browser for the day. Not an official tool: always confirm the position in court.
-    Version 1.2, updates itself.</p>
+    Version 1.3, updates itself.</p>
 </div>
 <script>
   const code = document.getElementById('bm').getAttribute('href');

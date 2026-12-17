@@ -31,7 +31,7 @@ footer{margin-top:36px;font-size:13px;color:#5b5a55}
 <p class="top"><a href="index.html">Install</a> · <a href="guide.html">Quick guide</a> · <a href="note.html">Full note</a> · <a href="../">Both trackers</a></p>
 <h1>DHC Board Tracker: a note for colleagues</h1>
 <p>17 December 2026</p>
-<p>Created by <strong>Adv. Virendrasinh V. Tapkir</strong> · Preview for testing</p>
+<p>Created by <strong>Adv. Virendrasinh V. Tapkir</strong> · Version 1.3 · Preview for testing</p>
 <p><strong>Help me get Delhi right.</strong> The tracker was built from the court’s website alone, so a few things about how Delhi courts run are guesses. If you know the answer to any of the questions at the end of this note, please reply through the <strong>Feedback</strong> box on the <a href="index.html">install page</a>.</p>
 <h2>What it does</h2>
 <p>DHC Board Tracker turns a browser tab into a live board for your own matters at the Delhi High Court. For each matter it shows the item on board now, how many items are still to be called before yours, around what time yours is likely to be reached, and the chance it will be reached today.</p>
@@ -126,6 +126,8 @@ footer{margin-top:36px;font-size:13px;color:#5b5a55}
 <p><strong>What is on board now.</strong> Delhi courts often take supplementary matters first, call passed-over items again, and take matters out of turn. Under the numbers, each card says what the item on board is: in turn, a supplementary-list item, a passed-over item called again, an item from the regular or finals list, or taken out of turn. When the court is jumping around, the status line says the count is rough.</p>
 <p><strong>What the court has done today.</strong> From the board’s own record: how many items are over, how many of those were supplementary, recalled after a pass-over or taken out of turn, and which passed-over items may still come back.</p>
 <p><strong>Notices.</strong> Each card shows the notes printed at the top of that court’s cause list, such as when pass-overs or settlement matters are taken. It also shows any listing notice in the day’s lists that names your judge, such as a judge not holding court or a bench being reconstituted. The card warns you when such a notice may change where your matter is heard.</p>
+<p><strong>Fixed-time matters.</strong> Times fixed in the cause list are read: “AT 4.00 P.M.” headings inside a court’s list, remarks like “@5:30PM”, and late lists. The card has a <strong>Fixed-time matters</strong> line saying whether each one has been taken up, is due, or is not taken up yet (15 minutes or more late). If your own matter is fixed, the card counts down to that time and doesn’t call it passed while the board moves on.</p>
+<p><strong>Report from court.</strong> Each card has a <strong>Report from court</strong> panel. Tap what you see: judge has risen for the day, short break, taking passed-over matters, board discharged, not sitting today, sitting late, or taking matters out of turn. You can also type a note in your own words. Your counts and the likely time change at once and the report lasts for the day. Tick the box to also send it to the author; only the court, the judge and what you report are sent, never your matters.</p>
 <p><strong>The matters ahead.</strong> Open the card’s list to see your case number and parties, and every matter still to be called before yours, grouped by section with connected matters counted. The card also has the court’s VC link.</p>
 <h2>How the likely time and chance are worked out</h2>
 <p>When your matter is more likely than not to be reached today, the card leads with the time: <em>Likely reached around 3:40 PM (in about 1 h 20 min)</em>. Below that it gives the chance of being reached today. When the chance is under 50%, the card leads with the chance instead, and says around when it would be reached if it is.</p>
@@ -195,7 +197,7 @@ footer{margin-top:36px;font-size:13px;color:#5b5a55}
 <li>Each connected matter adds about half a minute.</li>
 <li>Once the court has been moving for a while, the times are rescaled to that court’s actual pace today, from the board’s own record of when each item started and ended.</li>
 <li>Passed-over items ahead of you may come back, and are counted in part.</li>
-<li>It runs 1,500 simulations of the matters ahead and compares them with the sitting time left. Sitting time defaults to 10:30–1:30 and 2:30–4:30.</li>
+<li>It runs 1,500 simulations of the matters ahead and compares them with the sitting time left. Sitting time defaults to 10:30–1:30 and 2:30–4:30. It also learns when each judge actually rises (the last 20 sitting days, kept in your browser), and a court still moving late is taken to be sitting on.</li>
 </ul>
 <p>Treat the figures as a guide, not a promise. The starting times are estimates rather than measured averages, and one long argument ahead of you can change the picture quickly. The card says when the figure is not yet adjusted to the court’s own pace.</p>
 <h2>Licence, privacy and limits</h2>
