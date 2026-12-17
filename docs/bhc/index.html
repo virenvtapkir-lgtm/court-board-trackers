@@ -93,7 +93,7 @@ Pooniwalla 27</pre>
     </ul>
   </div>
 
-  <!-- FEEDBACK:START (public copy: WhatsApp) -->
+  <!-- FEEDBACK:START (public copy: Google Form) -->
 <style>
   #fb textarea,#fb input,#fb select{font:inherit;font-size:16px;width:100%;border:1px solid #cfccc4;border-radius:8px;padding:8px 10px;background:#fff;color:#1c1c1a}
   #fb textarea{min-height:96px;resize:vertical}
@@ -101,26 +101,42 @@ Pooniwalla 27</pre>
   #fb .fbrow{display:flex;gap:10px;flex-wrap:wrap}
   #fb .fbrow>div{flex:1 1 200px}
   #fbmsg{font-size:13px;margin-left:8px}
+  #fbmsg.ok{color:#2d6a3e} #fbmsg.err{color:#9a3b1f}
 </style>
 <div class="card" id="fb" data-page="BHC">
   <h2>Feedback</h2>
-  <p class="small" style="margin:0 0 4px">Found a problem, a court it reads wrongly, or something you'd like it to do? Write it here and tap <b>Send on WhatsApp</b>. WhatsApp opens with your note filled in: pick the author (the colleague who sent you this link) and send.</p>
+  <p class="small" style="margin:0 0 4px">Found a problem, a court it reads wrongly, or something you'd like it to do? Write it here and tap <b>Send feedback</b>. It goes straight to the author. No sign-in needed, and only the author can read it.</p>
   <div class="fbrow">
     <div><label for="fbkind">What is it about?</label>
       <select id="fbkind"><option>Something is wrong</option><option>A suggestion</option><option>Install or setup trouble</option><option>Other</option></select></div>
-    <div><label for="fbwho">Your name (optional)</label><input id="fbwho" maxlength="120" autocomplete="name"></div>
+    <div><label for="fbwho">Your name or contact (optional)</label><input id="fbwho" maxlength="120" autocomplete="name"></div>
   </div>
   <label for="fbtext">Your feedback</label>
   <textarea id="fbtext" maxlength="3000" placeholder="E.g. the date, court number, item number and what the tracker showed against what happened."></textarea>
-  <div class="row"><button id="fbsend" type="button">Send on WhatsApp</button> <button id="fbcopy" type="button" class="ghost">Copy note</button><span id="fbmsg" role="status"></span></div>
+  <div class="row"><button id="fbsend" type="button">Send feedback</button><span id="fbmsg" role="status"></span></div>
 </div>
 <script>
 (() => {
-  const $ = id => document.getElementById(id), page = $('fb').dataset.page;
-  const note = () => { const t = $('fbtext').value.trim(); if (!t) { $('fbmsg').textContent = 'Please write something first.'; return null; }
-    const w = $('fbwho').value.trim(); return '[' + page + ' tracker feedback] ' + $('fbkind').value + (w ? ' from ' + w : '') + ':\n' + t; };
-  $('fbsend').onclick = () => { const n = note(); if (n) location.href = 'https://wa.me/?text=' + encodeURIComponent(n); };
-  $('fbcopy').onclick = async () => { const n = note(); if (!n) return; try { await navigator.clipboard.writeText(n); $('fbmsg').textContent = 'Copied. Paste it in a message to the author.'; } catch (e) { $('fbmsg').textContent = 'Could not copy; select the text and copy it.'; } };
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd8wGJ_sKbPfaLxUR_NRYMOimeq_WY3j3iizt1X2kU9EzaTvg/';
+  const $ = id => document.getElementById(id), page = $('fb').dataset.page, msg = $('fbmsg');
+  const say = (t, c) => { msg.textContent = t; msg.className = c || ''; };
+  $('fbsend').onclick = async () => {
+    const t = $('fbtext').value.trim();
+    if (!t) { say('Please write something first.', 'err'); return; }
+    const f = new URLSearchParams();
+    f.set('entry.779935683', page === 'DHC' ? 'Delhi HC' : 'BHC');
+    f.set('entry.1869582273', $('fbkind').value);
+    f.set('entry.355932989', $('fbwho').value.trim().slice(0, 120));
+    f.set('entry.866870448', t.slice(0, 3000));
+    $('fbsend').disabled = true; say('Sending\u2026');
+    try {
+      await fetch(FORM + 'formResponse', { method: 'POST', mode: 'no-cors', body: f });
+      $('fbtext').value = ''; say('Thank you. The author will see this.', 'ok');
+    } catch (e) {
+      say('Could not send from here. A form will open with your note filled in: tap Submit there.', 'err');
+      window.open(FORM + 'viewform?usp=pp_url&' + f.toString(), '_blank', 'noopener');
+    } finally { $('fbsend').disabled = false; }
+  };
 })();
 </script>
 <!-- FEEDBACK:END -->
