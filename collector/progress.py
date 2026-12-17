@@ -2,7 +2,8 @@
 
 Trackers opened late in the day read this to fill in what happened before they were opened (items taken up,
 kept-back items, fixed-time matters). It holds only what the public display board showed: no one's matters.
-{"date": "YYYY-MM-DD", "updated": "HH:MM", "courts": {"<court room>": {"coram": "...", "seq": [["HH:MM", item], ...], "kb": [...]}}}
+{"date": "YYYY-MM-DD", "updated": "HH:MM", "courts": {"<court room>": {"coram": "...", "seq": [["HH:MM", item], ...], "kb": [...], "msgs": [["HH:MM", text], ...]}}}
+Court messages are kept for the day even after the board drops them (a discharge still holds).
 """
 import glob, json, os
 from datetime import datetime, timedelta, timezone
@@ -23,13 +24,17 @@ def main():
                     continue
                 snap = json.loads(line)
                 for r in snap['rows']:
-                    c = courts.setdefault(r['cr'], {'coram': r['coram'], 'seq': [], 'kb': []})
+                    c = courts.setdefault(r['cr'], {'coram': r['coram'], 'seq': [], 'kb': [], 'msgs': []})
                     c['coram'] = r['coram']
                     if not c['seq'] or c['seq'][-1][1] != r['sr']:
                         c['seq'].append([snap['t'], r['sr']])
                     for k in r.get('kb') or []:
                         if k not in c['kb']:
                             c['kb'].append(k)
+                for m in snap.get('msgs') or []:
+                    c = next((v for k, v in courts.items() if k.upper() == m['cr'].upper()), None)
+                    if c is not None and not any(x[1] == m['text'] for x in c['msgs']):
+                        c['msgs'].append([snap['t'], m['text']])
         out = {'date': now.strftime('%Y-%m-%d'), 'updated': now.strftime('%H:%M'), 'courts': courts}
         with open(f'progress/bhc-{bench}.json', 'w') as fh:
             json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
