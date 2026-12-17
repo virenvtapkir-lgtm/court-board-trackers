@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BHC Board Tracker · a note for colleagues</title>
+<meta name="description" content="What the Bombay High Court board tracker does, at all five benches, and how to read it.">
+<meta property="og:title" content="BHC Board Tracker · a note for colleagues">
+<meta property="og:description" content="What the Bombay High Court board tracker does, at all five benches, and how to read it.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f3ef;color:#1c1c1a;line-height:1.6;font-size:17px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;line-height:1.25;letter-spacing:-.015em;margin:0 0 6px}
+h2{font-size:20px;margin:30px 0 8px;padding-top:14px;border-top:1px solid #dedbd2}
+a{color:#1f5fa8}
+code{background:#e9e6dd;border-radius:4px;padding:1px 5px;font-size:.92em;word-break:break-word}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{border:1px solid #dedbd2;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#efede6}
+.top{font-size:14px;color:#5b5a55;margin:0 0 18px}
+.btn{display:inline-block;background:#1c1c1a;color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;margin:4px 8px 4px 0;font-size:15px}
+li{margin:4px 0}
+footer{margin-top:36px;font-size:13px;color:#5b5a55}
+@media (max-width:560px){body{font-size:16px} h1{font-size:23px} table{font-size:14px}}
+</style>
+</head>
+<body><div class="wrap">
+<p class="top"><a href="index.html">Install</a> · <a href="guide.html">Quick guide</a> · <a href="note.html">Full note</a> · <a href="../">Both trackers</a></p>
+<h1>BHC Board Tracker: a note for colleagues</h1>
+<p>17 December 2026</p>
+<p>Created by <strong>Adv. Virendrasinh V. Tapkir</strong> · Version 1.4 · Preview for testing</p>
+<p>BHC Board Tracker turns a browser tab into a live board for your own matters at the Bombay High Court, now at all five benches: Bombay, Aurangabad, Nagpur, Goa and Kolhapur. For each matter it shows the item on board now, how many items are left before yours, around what time yours is likely to be reached, and the chance it will be reached today. This note replaces the earlier guide written for version 1.2.</p>
+<h2>What’s new in version 1.4</h2>
+<ul>
+<li><strong>All benches.</strong> Pick your bench, or put the bench name in front of a matter to track several benches in one tab.</li>
+<li><strong>A bookmark that updates itself.</strong> Each click loads the latest version. Replace your old bookmark once; after that you never need to.</li>
+<li><strong>Cause lists fetched for you.</strong> No more searching for the PDF list first.</li>
+<li><strong>Production board, kept-back and out-of-turn items</strong> are recognised, so the count follows what the court is actually doing.</li>
+<li><strong>Court messages</strong> on the board are read for discharges and sitting times.</li>
+<li><strong>A likely time</strong> for your matter, not only a chance.</li>
+<li><strong>Works on phones.</strong></li>
+</ul>
+<h2>Getting it</h2>
+<p>Open the <a href="index.html">BHC Board Tracker install page</a> and set up the bookmark once. Each time you click it, it loads the latest version of the tracker. With no internet signal, it runs the last version it saved.</p>
+<p><strong>If you set it up before 17 December 2026, replace it once.</strong> Drag the new button over your old bookmark, or paste the new code into it. Old bookmarks carry the old version and won’t update.</p>
+<h2>On a phone</h2>
+<p>The tracker works on phones, and the cards stack to fit the screen. You can’t drag a button on a phone, so set the bookmark up by hand once:</p>
+<ol>
+<li>On the install page, tap <strong>Copy bookmark code</strong>.</li>
+<li><strong>Android (Chrome):</strong> bookmark any page with the ☆ in the ⋮ menu. Open <strong>Bookmarks</strong>, edit that bookmark, name it <strong>BHC Tracker</strong>, and paste the code in place of its address.</li>
+<li><strong>iPhone (Safari):</strong> bookmark any page with the share button → <strong>Add Bookmark</strong>. Open <strong>Bookmarks</strong> → <strong>Edit</strong>, tap it, name it <strong>BHC Tracker</strong>, and paste the code in place of its address.</li>
+<li>To run it, open bombayhighcourt.gov.in. On Android, type <strong>BHC Tracker</strong> in the address bar and tap the bookmark. On iPhone, open <strong>Bookmarks</strong> and tap <strong>BHC Tracker</strong>.</li>
+</ol>
+<p>Keep the screen on with the tracker open. Phones pause pages in the background or when the screen locks, so it only updates, beeps and vibrates while it is on screen. Desktop alerts don’t work on phones.</p>
+<h2>Using it on a court day</h2>
+<ol>
+<li>Open any page of <strong>bombayhighcourt.gov.in</strong>, at any bench.</li>
+<li>Click the <strong>BHC Tracker</strong> bookmark. The page turns into your tracker.</li>
+<li>Pick your <strong>Bench</strong>. It starts on the bench the site was showing.</li>
+<li>Type your matters, one per line, then click <strong>Save and track</strong>.</li>
+<li>Keep the tab open. Turn on <strong>Sound</strong> and <strong>Desktop alerts</strong> if you’ll be in another tab or court room.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>You type</th>
+<th>It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Milind Jadhav 70</code></td>
+<td>Item 70 before Milind Jadhav J. Any part of the name works, and slips like “Pooniwala” are fine. For a division bench, type either judge</td>
+</tr>
+<tr>
+<td><code>Rajesh Patil 54 \| Gaikwad CRA</code></td>
+<td>Anything after | is your own note</td>
+</tr>
+<tr>
+<td><code>Jadhav 70 @ Dige</code></td>
+<td>Jadhav J isn’t sitting and Dige J is taking that board (see the cause-list notes or <strong>Causelist → Leave Note</strong>)</td>
+</tr>
+<tr>
+<td><code>Kolhapur: Brahme 15</code></td>
+<td>A matter at another bench: start the line with the bench name and a colon</td>
+</tr>
+<tr>
+<td><code>Nagpur: Kilor 111</code></td>
+<td>Lines without a bench name are tracked at the bench picked above</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tracker fetches today’s cause lists for each bench itself. If it says it can’t, open <strong>Causelist → PDF Causelist</strong> for that bench, search today’s date, and click the bookmark on that page. Court hours, the production board time and the alert points can be changed under <strong>Edit matters</strong>.</p>
+<h2>The five benches</h2>
+<p>The High Court runs one website for all benches, and it shows one bench at a time. The tracker switches the site to each bench you track as it reads the boards. While it runs, other tabs of the same browser may show whichever bench it read last; use a different browser for ordinary browsing if that gets in the way.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bench</th>
+<th>How to type a matter there</th>
+<th>Points to know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bombay (principal seat)</td>
+<td>Pick Bombay, or start the line with <code>Bombay:</code></td>
+<td>Supplementary board from 901, production board from 501</td>
+</tr>
+<tr>
+<td>Aurangabad</td>
+<td><code>Aurangabad: &lt;judge&gt; &lt;item&gt;</code></td>
+<td>The site labels the production list just “Production”; the tracker reads it the same way</td>
+</tr>
+<tr>
+<td>Nagpur</td>
+<td><code>Nagpur: Kilor 111</code></td>
+<td>Court rooms are letters (A, AA and so on). Some supplementary lists number from 101, not 901</td>
+</tr>
+<tr>
+<td>Goa</td>
+<td><code>Goa: &lt;judge&gt; &lt;item&gt;</code></td>
+<td>Same board layout as Bombay</td>
+</tr>
+<tr>
+<td>Kolhapur</td>
+<td><code>Kolhapur: Brahme 15</code></td>
+<td>Same board layout as Bombay</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you mostly practise at one bench, pick it once in the <strong>Bench</strong> box and type matters without the prefix. Use the prefix only for the odd matter elsewhere.</p>
+<h2>Reading the tracker</h2>
+<p>Each matter gets its own card: the court room (and bench), the item on board now, your item, and the items left. The tab title shows every count at a glance, e.g. <code>34:12 · 25A:4</code>.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Some way off</td>
+<td>More than 10 items before yours</td>
+</tr>
+<tr>
+<td>Getting close</td>
+<td>10 items or fewer (first alert)</td>
+</tr>
+<tr>
+<td>Very close. Go to court now</td>
+<td>3 items or fewer (second alert)</td>
+</tr>
+<tr>
+<td>YOUR MATTER IS ON NOW</td>
+<td>The board shows your item</td>
+</tr>
+<tr>
+<td>Kept back</td>
+<td>Your item is on the kept-back list. Be ready when the court starts on kept-back items; it beeps when it does</td>
+</tr>
+<tr>
+<td>Discharged for the day</td>
+<td>A court message discharges your item. Confirm in court</td>
+</tr>
+<tr>
+<td>Not on the board right now</td>
+<td>The court hasn’t started, isn’t sitting, or another judge is taking its board</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What the court is on now.</strong> Under the numbers, each card says whether the court is on its regular board, a <strong>kept-back</strong> item, an item taken <strong>out of turn</strong>, the <strong>production board</strong> or the <strong>supplementary board</strong>. Items left are counted from the regular position, so an out-of-turn item doesn’t make your matter look passed.</p>
+<p><strong>Production board.</strong> Items numbered from 501 (shown on the board as 5xx). It is taken up at 3:00 PM by default; change the time under <strong>Edit matters</strong> if your court takes it earlier or later. If its list is uploaded during the day, the tracker picks it up by itself.</p>
+<p><strong>Court messages.</strong> Messages on the board for your court rooms are shown as written and read for discharges (“rest of the board discharged”, “Sr. 12 to 15 discharged”) and sitting times (“will assemble at 3 pm”). Discharged items are left out of the count and the estimate. The notes printed at the top of the cause list, such as a judge not sitting or a board being transferred, are shown too.</p>
+<p><strong>The matters ahead.</strong> Open the card’s list for your case number and parties, and every matter listed before yours, grouped by section (part-heard, directions, circulation and so on), with connected matters counted.</p>
+<h2>How the likely time and chance are worked out</h2>
+<p>When your matter is more likely than not to be reached today, the card leads with the time and a likely window, e.g. <em>Likely reached around 3:40 PM (in about 1 h 20 min)</em>, then the chance. Each cause-list section starts with a typical time per matter and a chance of a long hearing:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Typical time per matter</th>
+<th>Chance of a long hearing</th>
+<th>A long hearing lasts about</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Withdrawal</td>
+<td>1 min</td>
+<td>2%</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td>Speaking to the minutes</td>
+<td>1.5 min</td>
+<td>3%</td>
+<td>8 min</td>
+</tr>
+<tr>
+<td>Orders, directions, circulation, compliance, mentions, notice</td>
+<td>2 min</td>
+<td>6%</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>Production board</td>
+<td>2 min</td>
+<td>5%</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>Settlement, consent</td>
+<td>3 min</td>
+<td>5%</td>
+<td>12 min</td>
+</tr>
+<tr>
+<td>Fresh matters, admission</td>
+<td>4 min</td>
+<td>12%</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>Bail</td>
+<td>5 min</td>
+<td>12%</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td>High on board</td>
+<td>5 min</td>
+<td>15%</td>
+<td>25 min</td>
+</tr>
+<tr>
+<td>Part-heard</td>
+<td>12 min</td>
+<td>35%</td>
+<td>45 min</td>
+</tr>
+<tr>
+<td>Final hearing, hearing and disposal</td>
+<td>15 min</td>
+<td>40%</td>
+<td>60 min</td>
+</tr>
+</tbody>
+</table></div>
+<p>Connected matters add a little time. Once the court has been moving for a while, the times are rescaled to that court’s actual pace today. The tracker then runs 1,500 simulations of the matters ahead against the sitting time left (10:30–1:30 and 2:30–4:30 by default), and allows for the production board taking time in the afternoon. Treat the figures as a guide: one long argument ahead of you can change the picture quickly.</p>
+<h2>Feedback</h2>
+<p>Use the <strong>Feedback</strong> box at the bottom of the <a href="index.html">install page</a> for wrong counts, a bench or court it reads wrongly, setup trouble or ideas. It opens WhatsApp with your note filled in, ready to send to the author.</p>
+<p>It opens WhatsApp with your note filled in, ready to send to the author.</p>
+<h2>Questions for colleagues at the other benches</h2>
+<p>The Aurangabad, Nagpur, Goa and Kolhapur parts were built from the court’s website alone. If you practise there, please answer any of these through the Feedback box, quoting the number.</p>
+<ol>
+<li><strong>Production board.</strong> At your bench, around what time is the production board usually taken up? Is 3:00 PM a fair default?</li>
+<li><strong>Supplementary numbering.</strong> Nagpur has some supplementary lists numbered from 101. Do any other benches number differently from 901?</li>
+<li><strong>Kept-back items.</strong> When are kept-back items usually called again at your bench?</li>
+<li><strong>Sitting hours.</strong> Are 10:30–1:30 and 2:30–4:30 right for your bench?</li>
+<li><strong>Court messages.</strong> Are there messages your courts post that the tracker should read but doesn’t?</li>
+</ol>
+<h2>Licence, privacy and limits</h2>
+<p>BHC Board Tracker was created by Adv. Virendrasinh V. Tapkir. It is a private preview, shared with colleagues for testing. © 2026 Adv. Virendrasinh V. Tapkir. All rights reserved. It is licensed only for tracking your own matters. Please don’t copy, modify or pass on the tool or its code without my permission.</p>
+<p><strong>Privacy.</strong> The tracker runs entirely in your own browser. Each time you click the bookmark, it downloads the latest tracker from github.com/virenvtapkir-lgtm/court-board-trackers; after that it talks only to bombayhighcourt.gov.in. Your matters are saved in your browser for the day and are never sent anywhere.</p>
+<p><strong>Limits</strong></p>
+<ul>
+<li>It is not an official tool of the High Court. Always confirm the position in court.</li>
+<li>Section labels come from the cause list’s headings. The likely time and chance are estimates.</li>
+<li>Court messages are read for common wording; an unusual message is shown as written but may not be applied.</li>
+</ul>
+<p><strong>If something looks wrong</strong></p>
+<ul>
+<li><em>Not on the board:</em> the court may not have started, or another judge may be taking its board. Add <code>@</code> and that judge.</li>
+<li><em>Cause lists not found:</em> open <strong>Causelist → PDF Causelist</strong> for that bench, search today’s date, and click the bookmark there.</li>
+<li><em>The tab was reloaded:</em> click the bookmark again. Today’s matters are remembered.</li>
+</ul>
+<footer>Not an official tool of the High Court. Always confirm the position in court.</footer>
+</div></body>
+</html>
