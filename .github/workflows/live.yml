@@ -4,9 +4,11 @@ name: Live board record
 #   stats/judges.json          per judge: usual start, rising time, pace, kept-back and production timing
 #   data/YYYY/MM/DD/*.jsonl    raw board changes, last 3 days only (archived privately each evening)
 #   alerts/state.json          which phone alerts went out today (hashes only); see collector/alerts.py
+#   sitting.json               which courts sit today and on the next 30 days, and why; see collector/sitting.py
 on:
   schedule:
     - cron: '*/5 4-13 * * 1-6'   # 9:30 AM to 7:30 PM IST, Monday to Saturday
+    - cron: '30 12 * * 0'        # Sunday 6 PM IST: Monday's cause lists and any weekend notices
   workflow_dispatch:
 concurrency:
   group: live-board
@@ -26,6 +28,8 @@ jobs:
         run: |
           git clone -q --depth 1 --branch live "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live \
             || (mkdir live && cd live && git init -q && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
+      - name: PDF reader for court calendars and notices
+        run: command -v pdftotext || (sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1 || true)
       - name: Tools for phone alerts
         run: python3 -m pip install -q --user "pywebpush==2.*" || python3 -m pip install -q --user --break-system-packages "pywebpush==2.*" || true
       - name: Read boards and publish every 5 minutes until 7:30 PM IST
@@ -49,11 +53,21 @@ jobs:
             find data -type d -empty -delete 2>/dev/null || true
             python3 ../src/collector/summarize.py || true
             python3 ../src/collector/progress.py || true
-            timeout 120 python3 ../src/collector/alerts.py || true
+            # sitting days: calendars, notices and cause lists about once an hour (in the background, as reading
+            # cause lists for five benches takes a few minutes); the display-board check every round
+            (timeout 900 python3 ../src/collector/sitting.py --hourly > /dev/null || true) &
+            # no court sitting today (holiday, weekend): skip phone alerts and look at the boards every 30 minutes
+            gap=300
+            if python3 -c "import json,sys; s=json.load(open('sitting.json')); sys.exit(0 if all(c['today'][0]=='closed' for c in s['courts'].values()) else 1)" 2>/dev/null; then
+              gap=1800
+            else
+              timeout 120 python3 ../src/collector/alerts.py || true
+            fi
             git checkout -q --orphan "n$i"
             git add -A data stats progress
             [ -d alerts ] && git add -A alerts
+            [ -f sitting.json ] && git add -A sitting.json sitting
             git commit -q -m "Board record $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M')" || true
             git push -q -f origin "n$i:live" || true
-            sleep $(( 300 - $(date +%s) % 300 ))
+            sleep $(( gap - $(date +%s) % gap ))
           done

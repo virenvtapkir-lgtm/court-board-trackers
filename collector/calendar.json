@@ -1,0 +1,150 @@
+{
+  "_about": "Court calendars typed in from the official calendars and holiday notifications. sitting.py starts from these, then applies court notices, cause lists and the display board. Dates are YYYY-MM-DD. Add each new year when the court publishes it (BHC: Calendar page, about mid-December; DHC: General Notices, about October; SC: Calendar page, about September). Entries only need to cover today onwards.",
+  "bhc": {
+    "name": "Bombay High Court",
+    "weekend": "Sundays are closed. 2nd and 4th Saturdays are closed holidays. Courts do not sit on other Saturdays either unless a Saturday is declared a court working day.",
+    "sources": [
+      "https://bombayhighcourt.gov.in/bhc/front/calendar",
+      "Holidays Notification 2027, No. X (Gen)-1603/2026/2323 dated 15 Dec 2026"
+    ],
+    "holidays": {
+      "2026-12-25": "Christmas",
+      "2027-01-25": "Holiday",
+      "2027-01-26": "Republic Day",
+      "2027-02-19": "Chhatrapati Shivaji Maharaj Jayanti",
+      "2027-03-10": "Ramzan Id",
+      "2027-03-22": "Holi (2nd day)",
+      "2027-03-23": "Holiday",
+      "2027-03-26": "Good Friday",
+      "2027-04-07": "Gudi Padwa",
+      "2027-04-14": "Dr. Babasaheb Ambedkar Jayanti",
+      "2027-05-01": "Maharashtra Day",
+      "2027-05-17": "Bakri-Id",
+      "2027-05-20": "Buddha Pournima",
+      "2027-06-16": "Moharrum",
+      "2027-09-04": "Ganesh Chaturthi",
+      "2027-09-06": "Holiday",
+      "2027-09-07": "Holiday",
+      "2027-09-08": "Mahalaxmi/Gauri Pujan",
+      "2027-09-14": "Anant Chaturdashi",
+      "2027-10-02": "Mahatma Gandhi Jayanti",
+      "2027-10-25..2027-10-31": "Diwali Holidays"
+    },
+    "vacations": {
+      "2026-12-25..2027-01-03": "Christmas Vacation",
+      "2027-05-10..2027-06-06": "Summer Vacation",
+      "2027-10-25..2027-11-07": "Diwali Vacation",
+      "2027-12-24..2028-01-02": "Christmas Vacation"
+    },
+    "working_saturdays": {
+      "2026-12-05": "Court working Saturday"
+    },
+    "benches": {
+      "N": {
+        "work": {"2026-12-19": "Nagpur Bench works (in lieu of 18 Sep 2026, Mahalaxmi/Gauri Pujan)"},
+        "holidays": {}
+      },
+      "A": {
+        "work": {"2027-09-06": "Aurangabad Bench works (in lieu of 17 Sep 2027)"},
+        "holidays": {"2027-09-17": "Marathwada Mukti Sangram Din (Aurangabad Bench)"}
+      },
+      "K": {"work": {}, "holidays": {}},
+      "G": {
+        "work": {
+          "2027-07-17": "Goa works (in lieu of a Goa holiday)",
+          "2027-08-21": "Goa works (in lieu of a Goa holiday)",
+          "2027-09-14": "Goa works (in lieu of a Goa holiday)"
+        },
+        "holidays": {
+          "2026-12-24": "Christmas Eve (Goa)",
+          "2027-09-03": "Haritalika (Goa)",
+          "2027-12-03": "Feast of St. Francis Xavier (Goa)",
+          "2027-12-23": "Holiday (Goa)"
+        }
+      },
+      "B": {"work": {}, "holidays": {}}
+    }
+  },
+  "dhc": {
+    "name": "Delhi High Court",
+    "weekend": "Sundays and 2nd Saturdays are holidays. Benches do not sit on other Saturdays unless the calendar or a notice makes it a sitting day.",
+    "sources": [
+      "https://delhihighcourt.nic.in/files/2025-09/calender/calendar_2026.pdf",
+      "https://delhihighcourt.nic.in/files/2026-10/calender/calendar-2027.pdf"
+    ],
+    "holidays": {
+      "2026-12-25": "Christmas Day",
+      "2027-01-01": "New Year's Day",
+      "2027-01-15": "Guru Gobind Singh's Birthday",
+      "2027-01-26": "Republic Day",
+      "2027-03-06": "Maha Shivaratri",
+      "2027-03-10": "Id-ul-Fitr",
+      "2027-03-23": "Holi",
+      "2027-03-24..2027-03-25": "Local holidays",
+      "2027-03-26": "Good Friday",
+      "2027-04-15": "Ram Navami",
+      "2027-04-16..2027-04-17": "Local holidays",
+      "2027-04-19": "Mahavir Jayanti",
+      "2027-05-17": "Id-ul-Zuha (Bakrid)",
+      "2027-05-20": "Buddha Purnima",
+      "2027-08-16": "Local holiday",
+      "2027-08-17": "Raksha Bandhan",
+      "2027-08-25": "Janmashtami",
+      "2027-10-02": "Gandhi Jayanti",
+      "2027-10-05..2027-10-06": "Local holidays",
+      "2027-10-07": "Mahashtami",
+      "2027-10-08": "Mahanavami",
+      "2027-10-15": "Maharishi Valmiki's Birthday",
+      "2027-10-25..2027-10-28": "Local holidays",
+      "2027-10-29": "Diwali",
+      "2027-10-30": "Govardhan Puja",
+      "2027-12-25": "Christmas Day"
+    },
+    "vacations": {
+      "2026-12-26..2026-12-31": "Winter Vacation",
+      "2027-05-31..2027-06-29": "Summer Vacation",
+      "2027-12-27..2027-12-31": "Winter Vacation"
+    },
+    "working_saturdays": {
+      "2027-04-03": "Court sitting Saturday",
+      "2027-05-22": "Court sitting Saturday"
+    },
+    "reserve_saturdays": {
+      "2027-07-03": "Kept as a sitting day in case of an unforeseen holiday; sits only if notified",
+      "2027-12-04": "Kept as a sitting day in case of an unforeseen holiday; sits only if notified"
+    }
+  },
+  "sc": {
+    "name": "Supreme Court of India",
+    "weekend": "Benches do not sit on Saturdays and Sundays unless a notice declares a full working day.",
+    "sources": [
+      "https://www.sci.gov.in/calendar/",
+      "2027 calendar as reported by lawtrend.in (official PDF linked from the Calendar page)"
+    ],
+    "holidays": {
+      "2027-01-14": "Makar Sankranti/Magh Bihu",
+      "2027-01-15": "Pongal/Guru Gobind Singh's Birthday",
+      "2027-01-26": "Republic Day",
+      "2027-03-10": "Eid-ul-Fitr",
+      "2027-03-11": "Local holiday",
+      "2027-03-22..2027-03-27": "Holi and Good Friday holidays",
+      "2027-04-15": "Ram Navami",
+      "2027-04-16": "Local holiday",
+      "2027-04-19": "Mahavir Jayanti",
+      "2027-05-17": "Id-ul-Zuha (Bakrid)",
+      "2027-05-20": "Buddha Purnima",
+      "2027-08-16": "Local holiday",
+      "2027-08-17": "Raksha Bandhan",
+      "2027-08-25": "Janmashtami",
+      "2027-10-02": "Mahatma Gandhi's Birthday",
+      "2027-10-04..2027-10-09": "Dussehra holidays",
+      "2027-10-26..2027-10-30": "Diwali holidays"
+    },
+    "vacations": {
+      "2026-12-21..2027-01-01": "Christmas and New Year holidays (vacation benches may sit)",
+      "2027-05-31..2027-07-11": "Partial Court Working Days",
+      "2027-12-20..2028-01-01": "Christmas and New Year holidays (vacation benches may sit)"
+    },
+    "working_saturdays": {}
+  }
+}
