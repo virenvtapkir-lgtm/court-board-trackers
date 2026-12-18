@@ -15,7 +15,7 @@ permissions:
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,20 +25,27 @@ jobs:
         run: |
           git clone -q --depth 1 --branch live "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live \
             || (mkdir live && cd live && git init -q && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
-      - name: Read boards and update
-        working-directory: live
-        run: |
-          python3 ../src/collector/collect.py
-          find data -mindepth 3 -maxdepth 3 -type d 2>/dev/null | sort | head -n -3 | xargs -r rm -rf
-          find data -type d -empty -delete 2>/dev/null || true
-          python3 ../src/collector/summarize.py
-          python3 ../src/collector/progress.py
-      - name: Publish
+      - name: Read boards and publish every 5 minutes until 7:30 PM IST
+        # GitHub starts scheduled runs late and drops many of them, so each run keeps going (up to about
+        # 5h 50m) instead of relying on a new run every 5 minutes. Runs queue one at a time (concurrency).
         working-directory: live
         run: |
           git config user.name "board-record"
           git config user.email "actions@users.noreply.github.com"
-          git checkout -q --orphan next
-          git add -A data stats progress
-          git commit -q -m "Board record $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M')"
-          git push -q -f origin next:live
+          stop=$(( $(date +%s) + 350*60 ))
+          endday=$(date -u -d 'today 14:00' +%s)
+          [ $endday -lt $stop ] && stop=$endday
+          i=0
+          while [ $(date +%s) -lt $stop ]; do
+            i=$((i+1))
+            python3 ../src/collector/collect.py || true
+            find data -mindepth 3 -maxdepth 3 -type d 2>/dev/null | sort | head -n -3 | xargs -r rm -rf
+            find data -type d -empty -delete 2>/dev/null || true
+            python3 ../src/collector/summarize.py || true
+            python3 ../src/collector/progress.py || true
+            git checkout -q --orphan "n$i"
+            git add -A data stats progress
+            git commit -q -m "Board record $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M')" || true
+            git push -q -f origin "n$i:live" || true
+            sleep $(( 300 - $(date +%s) % 300 ))
+          done
