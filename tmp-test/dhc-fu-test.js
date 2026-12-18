@@ -51,12 +51,37 @@
     return !!(js && js.success);
   }
   const fuText = h => clean(new DOMParser().parseFromString('<div>' + String(h || '').replace(/<br\s*\/?>/gi, ' \n ') + '</div>', 'text/html').body.textContent);
+  // a Case Status row: ctype "W.P.(C) - 11593 / 2025 [STATUS]" + links to the case's orders and judgments,
+  // orderdate "NEXT DATE: NA <br> Last Date: 17/12/2026 <br> COURT NO: NA" (or "Reserved Date"), h_d_dt, old_h_dt, courtno
   function fuParseRow(row) {
-    const all = Object.values(row || {}).map(v => typeof v === 'string' ? v : '').join(' \n ');
-    const txt = fuText(all), links = [...new DOMParser().parseFromString(all, 'text/html').querySelectorAll('a[href]')].map(a => ({ label: clean(a.textContent), href: new URL(a.getAttribute('href'), location.origin).href }));
-    const nx = txt.match(/NEXT\s*DATE\s*:?\s*([0-9]{1,2}[-/.][0-9]{1,2}[-/.][0-9]{4})/i), last = txt.match(/LAST\s*DATE\s*:?\s*([0-9]{1,2}[-/.][0-9]{1,2}[-/.][0-9]{4})/i);
-    const court = txt.match(/COURT\s*NO\.?\s*:?\s*([0-9A-Z\-]+)/i), st = txt.match(/\[\s*([A-Z ]{3,20})\s*\]/);
-    return { next: nx ? fuIso(nx[1]) : null, last: last ? fuIso(last[1]) : null, court: court ? court[1] : '', status: st ? clean(st[1]) : '', text: txt.slice(0, 400), links, at: Date.now() };
+    const all = ['ctype', 'orderdate'].map(k => typeof row[k] === 'string' ? row[k] : '').join(' \n ');
+    const txt = fuText(all), links = [...new DOMParser().parseFromString(all.replace(/href=([^\s'">]+)/g, 'href="$1"'), 'text/html').querySelectorAll('a[href]')].map(a => ({ label: clean(a.textContent).replace(/forJ/, 'for J'), href: new URL(a.getAttribute('href').trim(), location.origin).href }));
+    const dt = re => { const m = txt.match(re); return m ? fuIso(m[1]) : null; };
+    const next = fuIso(row.h_d_dt) || dt(/NEXT\s*DATE\s*:?\s*([0-9]{1,2}[-/.][0-9]{1,2}[-/.][0-9]{4})/i);
+    const last = fuIso(row.old_h_dt) || dt(/(?:LAST|RESERVED)\s*DATE\s*:?\s*([0-9]{1,2}[-/.][0-9]{1,2}[-/.][0-9]{4})/i);
+    const court = (txt.match(/COURT\s*NO\.?\s*:?\s*([0-9A-Z\-]+)/i) || [])[1];
+    const st = txt.match(/\[\s*([A-Z ]{3,30})\s*\]/);
+    const ord = links.find(l => /status-details/.test(l.href)), jdg = links.find(l => /status-judgment/.test(l.href));
+    return { next, last, reserved: /RESERVED\s*DATE/i.test(txt), court: court && court !== 'NA' ? court : '', status: st ? clean(st[1]) : '', ordUrl: ord ? ord.href : '', jdgUrl: jdg ? jdg.href : '', at: Date.now() };
+  }
+  // the case's orders page (its link comes with a Case Status result) lists every order and judgment, no code needed
+  async function fuOrders(f) {
+    if (!f.ordUrl) return null;
+    const r = await fetch(f.ordUrl + (f.ordUrl.indexOf('?') < 0 ? '?' : '&') + 'draw=1&start=0&length=-1', { cache: 'no-store', credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' } });
+    if (!r.ok) throw new Error('orders page HTTP ' + r.status);
+    const js = await r.json();
+    const list = ((js && js.data) || []).map(x => {
+      const a = new DOMParser().parseFromString(String(x.case_no_order_link || ''), 'text/html').querySelector('a[href]');
+      return { date: fuIso(x.orddate) || fuIso((x.order_date || {}).display), href: a ? a.href : '', judgment: /J/.test(x.order_judgement_status || '') };
+    }).filter(o => o.date).sort((a, b) => b.date.localeCompare(a.date));
+    f.orders = list; f.ordAt = Date.now();
+    return list;
+  }
+  function fuOrderNews(f) {
+    const o = (f.orders || []).find(x => x.date >= f.heard && (f.reached || !f.auto || x.date > f.heard));
+    f.told = f.told || {};
+    if (o && f.told.order !== o.date) { f.told.order = o.date; fuNotify(f, (o.judgment ? 'Judgment' : 'Order') + ' of ' + fuDmy(o.date) + ' uploaded: ' + f.caseNo, f.parties || ''); }
+    return o;
   }
   // one Case Status search; call only after the user's answer to the code has been accepted
   async function fuSearch(c) {
@@ -105,10 +130,10 @@
   function fuApply(f, r) {
     f.told = f.told || {};
     if (!f.auto && !f.based) { if (r.last && r.last <= TODAY) f.heard = r.last; f.based = 1; f.told.next = r.next && r.next > f.heard ? r.next : ''; }
-    f.res = r; f.err = ''; f.checked = Date.now();
+    f.res = r; f.err = ''; f.checked = Date.now(); if (r.ordUrl) f.ordUrl = r.ordUrl;
     const nextSet = r.next && r.next > f.heard;
     if (nextSet && f.told.next !== r.next) { fuNotify(f, 'Next date ' + fuDmy(r.next) + ': ' + f.caseNo, (f.parties || '') + (r.court ? ' · Court ' + r.court : '')); f.told.next = r.next; }
-    if ((nextSet || /DISPOS|DECIDED/i.test(r.status)) && (!f.reached || f.discharged || f.judg || fuDays(f.heard, TODAY) >= 7)) f.done = Date.now();
+    if ((nextSet || /DISPOS|DECIDED/i.test(r.status)) && (!f.reached || f.discharged || f.judg || fuOrderNews(f) || fuDays(f.heard, TODAY) >= 7)) f.done = Date.now();
   }
   // check the due cases (or the ones given) with the user's answer to the code
   async function fuCheckWith(answer, keys) {
@@ -122,7 +147,7 @@
         const f = S.follow[k]; f.busy = true; renderFollow();
         try {
           const r = await fuSearch(fuParseCase(f.caseNo));
-          if (r) { fuApply(f, r); n++; } else { f.err = 'not found in Case Status'; f.checked = Date.now(); }
+          if (r) { if (r.ordUrl) { f.ordUrl = r.ordUrl; try { await fuOrders(f); f.told = f.told || {}; if (!f.auto && !f.based) f.told.order = ((f.orders || [])[0] || {}).date || ''; } catch (e) { /* orders later */ } } fuApply(f, r); fuOrderNews(f); n++; } else { f.err = 'not found in Case Status'; f.checked = Date.now(); }
         } catch (e) { f.err = e.message || String(e); f.checked = Date.now(); }
         f.busy = false; saveState();
       }
@@ -157,6 +182,11 @@
   function fuTick() {
     Object.keys(S.follow).forEach(k => { const f = S.follow[k]; if (fuDays(f.heard, TODAY) > FU_DAYS) f.done = f.done || Date.now(); if (f.done && fuDays(f.heard, TODAY) > FU_KEEP && Date.now() - f.done > 2 * 864e5) delete S.follow[k]; });
     fuJudgments();
+    // orders pages need no code: each followed case with a known link, every 30 minutes, one per round
+    if (!T.fu.oBusy) {
+      const f = Object.values(S.follow).find(f => !f.done && f.ordUrl && Date.now() - (f.ordAt || 0) > 30 * 6e4 && (f.heard < TODAY || f.reached || minOfDay(new Date()) >= fuEnd()));
+      if (f) { T.fu.oBusy = true; fuOrders(f).then(() => { fuOrderNews(f); if (f.res && f.res.next > f.heard && fuOrderNews(f)) f.done = f.done || Date.now(); saveState(); renderFollow(); }, () => { f.ordAt = Date.now(); }).finally(() => { T.fu.oBusy = false; }); }
+    }
     const due = fuDueList();
     if (due.length && !T.fu.asked) {
       T.fu.asked = Date.now();
@@ -171,7 +201,9 @@
     const nextSet = r && r.next && r.next > f.heard;
     return '<div class="fuline"><b>Next date:</b> ' + (nextSet ? '<b class="fuok">' + fuDmy(r.next) + '</b>' + (r.court ? ', Court ' + esc(r.court) : '') : nl ? '<b class="fuok">' + fuDmy(nl.date) + '</b> <small>(in the next cause list' + (nl.court ? ', Court ' + esc(nl.court) : '') + (nl.sr ? ', item ' + esc(nl.sr) : '') + ')</small>' : r ? (r.next ? fuDmy(r.next) + ' <small>(not updated yet)</small>' : 'not given') : 'not checked yet') + (r && r.status ? ' · ' + esc(r.status) : '') + '</div>' +
       (f.judg ? '<div class="fuline"><b>Judgment of ' + fuDmy(f.judg.date) + ':</b> ' + (f.judg.href ? '<a class="fuord" target="_blank" rel="noopener" href="' + esc(f.judg.href) + '">Open PDF</a>' : 'uploaded') + '</div>' : '') +
-      (r && r.links && r.links.length ? '<div class="fuline"><b>On the court site:</b> ' + r.links.slice(0, 3).map(a => '<a target="_blank" rel="noopener" href="' + esc(a.href) + '">' + esc(a.label || 'link') + '</a>').join(' · ') + '</div>' : '') +
+      (f.orders ? (o => '<div class="fuline"><b>Order of ' + fuDmy(f.heard) + ':</b> ' + (o ? '<a class="fuord" target="_blank" rel="noopener" href="' + esc(o.href) + '">' + (o.judgment ? 'Judgment' : 'Order') + ' of ' + fuDmy(o.date) + ' (PDF)</a>' : f.reached || !f.auto ? 'not uploaded yet' : 'none expected unless the matter was taken up') +
+        (!o && f.orders[0] ? ' · latest: <a class="fuord" target="_blank" rel="noopener" href="' + esc(f.orders[0].href) + '">' + fuDmy(f.orders[0].date) + ' (PDF)</a>' : '') + (f.ordUrl ? ' · <a target="_blank" rel="noopener" href="' + esc(f.ordUrl) + '">all orders</a>' : '') + '</div>')(f.orders.find(x => x.date >= f.heard)) : '') +
+      (r && r.reserved ? '<div class="fuline">Judgment reserved' + (r.last ? ' on ' + fuDmy(r.last) : '') + '</div>' : '') +
       (f.err ? '<div class="fuerr">Last check: ' + esc(f.err) + '</div>' : '') +
       '<div class="fusm">' + (f.checked ? 'Case Status checked ' + fmtClock(minOfMs(f.checked)) + (fuDays(isoDate(new Date(f.checked)), TODAY) ? ' on ' + fuDmy(isoDate(new Date(f.checked))) : '') : f.auto && f.heard === TODAY ? 'Due a check from the end of court hours' : 'Not checked yet') + (f.done ? ' · done' : '') + '</div>';
   }
@@ -192,7 +224,7 @@
   function mountFollow() {
     const el = document.getElementById('bt-fu'); if (!el) return;
     el.innerHTML = '<details class="fu"' + (S.fuClosed ? '' : ' open') + '><summary id="bt-fusum">Next dates and orders</summary>' +
-      '<p class="fusm">Your matters are followed after the hearing. Judgments are found on their own. Delhi\'s Case Status (next dates) needs the court\'s code, so when cases are due a check the tracker asks you to type it once for all of them.</p>' +
+      '<p class="fusm">Your matters are followed after the hearing. Delhi\'s Case Status needs the court\'s code: when cases are due a check, type it once and all of them are checked. After the first check, new orders and judgments are found on their own, with no code.</p>' +
       '<div class="furow"><input id="bt-fuin" placeholder="Follow a case: W.P.(C) 11593/2025"><button id="bt-fuadd">Follow</button></div><div id="bt-fulist"></div></details>';
     el.querySelector('details').addEventListener('toggle', e => { S.fuClosed = !e.target.open; saveState(); });
     const add = () => { const v = document.getElementById('bt-fuin').value, f = followCase(v); if (!f) { T.fu.msg = 'Type a case number like W.P.(C) 11593/2025.'; } else { document.getElementById('bt-fuin').value = ''; T.fu.msg = ''; fuJudgments(true); fuNewCaptcha().then(renderFollow, () => {}); } renderFollow(); };
@@ -212,7 +244,7 @@
   const followStatus = () => Object.values(S.follow).map(f => ({
     caseNo: f.caseNo, listedOn: f.heard, item: f.item || null, coram: f.coram || null, reached: !!f.reached, discharged: !!f.discharged,
     nextDate: (f.res && f.res.next) || (fuNextList(f) || {}).date || null, nextDateFrom: f.res && f.res.next > f.heard ? 'case status' : fuNextList(f) ? 'next cause list' : null, court: (f.res && f.res.court) || null, caseStatus: (f.res && f.res.status) || null,
-    judgment: f.judg ? { date: f.judg.date, pdf: f.judg.href } : null, checked: f.checked ? new Date(f.checked).toISOString() : null, dueACheck: fuDue(f), error: f.err || null, done: !!f.done
+    judgment: f.judg ? { date: f.judg.date, pdf: f.judg.href } : null, orders: (f.orders || []).slice(0, 5).map(o => ({ date: o.date, pdf: o.href, judgment: o.judgment })), checked: f.checked ? new Date(f.checked).toISOString() : null, dueACheck: fuDue(f), error: f.err || null, done: !!f.done
   }));
 
-window.__fuTest={fuPage,fuParseCase,fuJudgments,followCase,S,T,followStatus,fuParseRow};})();
+window.__fuTest={fuPage,fuParseCase,fuJudgments,followCase,S,T,followStatus,fuParseRow,fuSearch,fuOrders,fuOrderNews,fuApply,fuTick};})();
