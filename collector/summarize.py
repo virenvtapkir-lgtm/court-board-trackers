@@ -175,10 +175,17 @@ def main():
     print(len(out), 'judges/benches')
 
 
+STOP = re.compile(r'^(J|JJ|JUSTICE|HON|BLE|HONBLE|SHRI|SMT|MS|MR|MRS|DR|AND|THE|ACTING|CHIEF)$')
+
+
 def tracker_key(key):
-    """The trackers match judge names with doubled letters folded (ANNA = ANA)."""
+    """The trackers match judge names with doubled letters folded (ANNA = ANA). Delhi keys keep only the
+    name words (no HON'BLE, MR, JUSTICE), as the Delhi tracker shows names in more than one form."""
     board, _, name = key.partition('|')
-    return board + '|' + re.sub(r'([A-Z])\1+', r'\1', name)
+    name = re.sub(r'([A-Z])\1+', r'\1', name)
+    if board == 'dhc':
+        name = ' '.join(w for w in name.split() if len(w) > 1 and not STOP.match(w) and not w.isdigit())
+    return board + '|' + name
 
 
 def pace_summary(days, now):
