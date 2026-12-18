@@ -3,6 +3,7 @@ name: Live board record
 #   progress/bhc-<bench>.json  what each Bombay HC court room has shown today (trackers fill gaps from it)
 #   stats/judges.json          per judge: usual start, rising time, pace, kept-back and production timing
 #   data/YYYY/MM/DD/*.jsonl    raw board changes, last 3 days only (archived privately each evening)
+#   alerts/state.json          which phone alerts went out today (hashes only); see collector/alerts.py
 on:
   schedule:
     - cron: '*/5 4-13 * * 1-6'   # 9:30 AM to 7:30 PM IST, Monday to Saturday
@@ -25,10 +26,15 @@ jobs:
         run: |
           git clone -q --depth 1 --branch live "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live \
             || (mkdir live && cd live && git init -q && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
+      - name: Tools for phone alerts
+        run: python3 -m pip install -q --user "pywebpush==2.*" || python3 -m pip install -q --user --break-system-packages "pywebpush==2.*" || true
       - name: Read boards and publish every 5 minutes until 7:30 PM IST
         # GitHub starts scheduled runs late and drops many of them, so each run keeps going (up to about
         # 5h 50m) instead of relying on a new run every 5 minutes. Runs queue one at a time (concurrency).
         working-directory: live
+        env:
+          # phone alerts for the BoardWatch app (collector/alerts.py); without this secret no alerts are sent
+          BW_PUSH_KEY: ${{ secrets.BW_PUSH_KEY }}
         run: |
           git config user.name "board-record"
           git config user.email "actions@users.noreply.github.com"
@@ -43,8 +49,10 @@ jobs:
             find data -type d -empty -delete 2>/dev/null || true
             python3 ../src/collector/summarize.py || true
             python3 ../src/collector/progress.py || true
+            timeout 120 python3 ../src/collector/alerts.py || true
             git checkout -q --orphan "n$i"
             git add -A data stats progress
+            [ -d alerts ] && git add -A alerts
             git commit -q -m "Board record $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M')" || true
             git push -q -f origin "n$i:live" || true
             sleep $(( 300 - $(date +%s) % 300 ))

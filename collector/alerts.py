@@ -1,0 +1,215 @@
+"""Phone alerts for the BoardWatch app, sent from the board record every 5 minutes.
+
+Someone who taps "Alert me" in the BoardWatch phone app (https://board-watch.github.io/app/) gives the app
+permission to show notifications. The app then posts its court rooms and item numbers for today, with the phone's
+push address, to a mailbox on ntfy.sh. Each message is encrypted to this script's key, so the mailbox and anyone
+reading it see only scrambled text. This script, run in the live workflow after progress.py, reads the mailbox,
+compares each matter with today's board record and sends a push alert to the phone when the item gets near, very
+close, is on, or is kept back. Each alert goes once per matter and level; the record of what was sent is kept in
+alerts/state.json as hashes only.
+
+Needs the BW_PUSH_KEY secret (the raw P-256 private key, base64url). Without it the script does nothing.
+"""
+import base64, hashlib, json, os, re, sys, time, urllib.request
+from datetime import datetime, timedelta, timezone
+
+IST = timezone(timedelta(hours=5, minutes=30))
+MAILBOX = 'https://ntfy.sh/bw-subs-88e9964e5ca5681a'
+APP = 'https://board-watch.github.io/app/'
+BENCH = {'B': 'Bombay', 'A': 'Aurangabad', 'N': 'Nagpur', 'G': 'Goa', 'K': 'Kolhapur'}
+RANK = {'near': 1, 'close': 2, 'now': 3}
+CLOSE = 3
+MAX_SUBS = 2000
+
+
+def b64d(s):
+    return base64.urlsafe_b64decode(s + '=' * (-len(s) % 4))
+
+
+def open_box(key, text):
+    """'bw1:' + base64url(ephemeral P-256 public key (65) | iv (12) | AES-GCM ciphertext)."""
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+    from cryptography.hazmat.primitives import hashes
+    if not text.startswith('bw1:'):
+        return None
+    raw = b64d(text[4:])
+    peer = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), raw[:65])
+    shared = key.exchange(ec.ECDH(), peer)
+    aes = HKDF(algorithm=hashes.SHA256(), length=16, salt=b'', info=b'boardwatch-sub-v1').derive(shared)
+    return json.loads(AESGCM(aes).decrypt(raw[65:77], raw[77:], None))
+
+
+def read_mailbox(key):
+    """Latest message per subscriber id, from the last 12 hours."""
+    req = urllib.request.Request(MAILBOX + '/json?poll=1&since=12h', headers={'User-Agent': 'boardwatch-alerts'})
+    subs = {}
+    with urllib.request.urlopen(req, timeout=30) as r:
+        for line in r.read().decode('utf-8', 'replace').splitlines():
+            try:
+                m = json.loads(line)
+                if m.get('event') != 'message':
+                    continue
+                s = open_box(key, m.get('message') or '')
+            except Exception:
+                continue
+            if not isinstance(s, dict) or not re.fullmatch(r'[A-Za-z0-9_-]{8,40}', str(s.get('id', ''))):
+                continue
+            old = subs.get(s['id'])
+            if not old or s.get('at', 0) >= old.get('at', 0):
+                subs[s['id']] = s
+    return list(subs.values())[:MAX_SUBS]
+
+
+def grp(c, v):
+    """Item number groups: Bombay 900+ supplementary, 500s production, else regular; Delhi letter + number."""
+    v = str(v or '').strip().upper()
+    if c == 'dhc':
+        m = re.match(r'^([A-Z]*)\s*(\d+)$', v)
+        return (m.group(1), int(m.group(2))) if m else None
+    m = re.match(r'^(\d+)$', v)
+    if not m or int(m.group(1)) <= 0:
+        return None
+    n = int(m.group(1))
+    return ('S' if n >= 900 else 'P' if n >= 500 else 'R', n)
+
+
+def surname(j):
+    w = [x for x in re.sub(r"HON.?BLE|\b(SHRI|SMT|MRS?|MS|DR|JUSTICE|J)\b\.?", ' ', str(j or '').upper()).replace('.', ' ').split() if len(x) > 2]
+    return w[-1] if w else ''
+
+
+def load_json(path):
+    try:
+        with open(path) as fh:
+            return json.load(fh)
+    except Exception:
+        return None
+
+
+def dhc_rows(day):
+    try:
+        with open(f'data/{day}/dhc.jsonl') as fh:
+            lines = [l for l in fh if l.strip()]
+        return json.loads(lines[-1]).get('rows') or []
+    except Exception:
+        return []
+
+
+def judge(m, today, boards):
+    """(level, title, body) for one matter, or None."""
+    c, item = m.get('c'), str(m.get('i') or '').strip().upper()
+    me = grp(c, item)
+    if not me:
+        return None
+    if c == 'bhc':
+        b = m.get('b') if m.get('b') in BENCH else 'B'
+        d = boards.get('bhc-' + b)
+        if not d or d.get('date') != today:
+            return None
+        courts = d.get('courts') or {}
+        room = str(m.get('r') or '').upper()
+        ct = next((v for k, v in courts.items() if k.upper() == room), None) if room else None
+        if ct is None and m.get('j'):
+            sn = surname(m['j'])
+            hits = [(k, v) for k, v in courts.items() if sn and sn in str(v.get('coram', '')).upper()]
+            if len(hits) == 1:
+                room, ct = hits[0][0], hits[0][1]
+        if not ct or not ct.get('seq'):
+            return None
+        where = ('' if b == 'B' else BENCH[b] + ' · ') + 'Court ' + room
+        cur_s = str(ct['seq'][-1][1])
+        if any(str(k).strip() == item for k in ct.get('kb') or []):
+            return ('kept', where + ': item ' + item + ' kept back', ct.get('coram', ''))
+    else:
+        rows = boards.get('dhc') or []
+        room = str(m.get('r') or '').upper()
+        r = next((x for x in rows if str(x.get('cr', '')).upper() == room), None)
+        if not r:
+            return None
+        where = 'Delhi HC · Court ' + room
+        cur_s = str(r.get('item') or '')
+    cur = grp(c, cur_s)
+    if not cur or cur[0] != me[0]:
+        return None
+    gap = me[1] - cur[1]
+    near = max(1, min(30, int(m.get('near') or 10)))
+    who = m.get('n') or ''
+    if gap == 0:
+        return ('now', where + ': your item ' + item + ' is ON NOW', (who + '\n' if who else '') + 'Go to court now.')
+    if 0 < gap <= CLOSE:
+        return ('close', where + ': ' + str(gap) + ' to go to item ' + item, (who + '\n' if who else '') + 'Board at item ' + cur_s + '. Very close.')
+    if 0 < gap <= near:
+        return ('near', where + ': ' + str(gap) + ' to go to item ' + item, (who + '\n' if who else '') + 'Board at item ' + cur_s + '.')
+    return None
+
+
+def main():
+    raw = os.environ.get('BW_PUSH_KEY', '').strip()
+    if not raw:
+        print('alerts: no BW_PUSH_KEY, skipped')
+        return
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from pywebpush import webpush, WebPushException
+    from py_vapid import Vapid02
+    key = ec.derive_private_key(int.from_bytes(b64d(raw), 'big'), ec.SECP256R1())
+    vapid = Vapid02(private_key=key)
+    now = datetime.now(IST)
+    today, day = now.strftime('%Y-%m-%d'), now.strftime('%Y/%m/%d')
+    os.makedirs('alerts', exist_ok=True)
+    st = load_json('alerts/state.json') or {}
+    if st.get('date') != today:
+        st = {'date': today, 'sent': {}, 'dead': {}}
+    subs = [s for s in read_mailbox(key) if s.get('d') == today and isinstance(s.get('push'), dict) and s.get('m')]
+    boards = {'dhc': dhc_rows(day)}
+    for b in BENCH:
+        boards['bhc-' + b] = load_json(f'progress/bhc-{b}.json')
+    sent = 0
+    for s in subs:
+        sid = hashlib.sha256(s['id'].encode()).hexdigest()[:16]
+        if st['dead'].get(sid):
+            continue
+        for m in (s.get('m') or [])[:40]:
+            if not isinstance(m, dict):
+                continue
+            m = dict(m, near=s.get('near'))
+            res = judge(m, today, boards)
+            if not res:
+                continue
+            level, title, body = res
+            mk = hashlib.sha256((s['id'] + '|' + json.dumps([m.get('c'), m.get('b'), m.get('r'), m.get('i'), m.get('j')])).encode()).hexdigest()[:16]
+            have = st['sent'].get(mk, {})
+            if level == 'kept':
+                if have.get('kept'):
+                    continue
+            elif RANK[level] <= have.get('rank', 0):
+                continue
+            payload = json.dumps({'title': title, 'body': body, 'tag': mk, 'url': APP, 'level': level})
+            try:
+                webpush(subscription_info=s['push'], data=payload, vapid_private_key=vapid,
+                        vapid_claims={'sub': 'https://board-watch.github.io'}, ttl=900,
+                        headers={'Urgency': 'high' if level in ('now', 'close') else 'normal'}, timeout=20)
+                sent += 1
+            except WebPushException as e:
+                code = getattr(e.response, 'status_code', None)
+                if code in (404, 410):
+                    st['dead'][sid] = 1
+                    break
+                print('alerts: push failed', code, file=sys.stderr)
+                continue
+            except Exception as e:
+                print('alerts: push error', type(e).__name__, file=sys.stderr)
+                continue
+            if level == 'kept':
+                have['kept'] = 1
+            else:
+                have['rank'] = RANK[level]
+            st['sent'][mk] = have
+    with open('alerts/state.json', 'w') as fh:
+        json.dump(st, fh, separators=(',', ':'))
+    print(f'alerts: {len(subs)} subscribers, {sent} sent')
+
+
+if __name__ == '__main__':
+    main()
