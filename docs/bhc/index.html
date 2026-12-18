@@ -169,6 +169,11 @@ Pooniwalla 27</pre>
       <li>Court messages for your court rooms, read for discharges ("rest of the board discharged", "Sr. 12 to 15 discharged") and sitting times, and the notes printed at the top of the cause list, such as a judge not sitting or a board being transferred.</li>
       <li><b>Fixed-time matters</b> (e.g. "AT 4.00 P.M." or "@5:30PM" in the cause list): whether each one has been taken up, is due, or is running late. If your own matter is fixed, the card counts down to its time.</li>
       <li><b>Report from court:</b> tap what you see in court (judge has risen, short break, taking kept-back matters, board discharged, not sitting, sitting late, out of turn) or type a note, and your counts and likely time change at once. Tick the box to also send it to the author: only the court, judge and what you report are sent.</li>
+      <li><b>Next dates and orders:</b> once your matter is reached, or the court rises, the tracker checks the court's Case Status every 30 minutes while the tab is open, and alerts you when the next date is set and when the order is uploaded. You can also look up any case.</li>
+      <li><b>Day summary:</b> when your matters are done for the day, a summary shows what the board recorded for each one (taken up and when, kept back or passed over, discharged, not reached when the court rose). Mark the outcome, the next date and a note, and copy it, share it or send it on WhatsApp. After court hours it looks for your case numbers in the next cause lists once they are published, and can fill in the next day's matters for you.</li>
+      <li><b>Find my matters automatically:</b> under <b>Edit matters</b>, type your name as the cause list prints it in the advocates column (and your firm's, if matters are listed under it). Each day the tracker reads the day's cause lists and adds the matters that name you.</li>
+      <li><b>Share with a clerk or junior:</b> send them a link (for example on WhatsApp). Their tracker follows your list with the same alerts, and a report from court made on either side reaches the other within about half a minute.</li>
+      <li>A <b>Simple</b> view with just the counts, status and likely time for each matter, and a <b>Detailed</b> view with everything above.</li>
     </ul>
   </div>
 
@@ -260,9 +265,9 @@ Pooniwalla 27</pre>
 </script>
 <!-- FEEDBACK:END -->
 <div class="lic"><b>Preview for testing. © 2026 Adv. Virendrasinh V. Tapkir. All rights reserved.</b> This page and the tracker are shared with colleagues for testing only. They are licensed solely for tracking your own matters and may not be copied, modified, reverse-engineered, de-obfuscated, sold or passed on, in whole or in part, without the author's prior written permission. Please send feedback and problems to the author.</div>
-  <p class="small">Runs entirely in your own browser. Each time you click the bookmark it downloads the latest tracker from <a href="https://github.com/virenvtapkir-lgtm/court-board-trackers">github.com/virenvtapkir-lgtm/court-board-trackers</a> and keeps a copy in your browser; after that it talks only to bombayhighcourt.gov.in. Your matters are never sent anywhere.
+  <p class="small">Runs entirely in your own browser. Each time you click the bookmark it downloads the latest tracker from <a href="https://github.com/virenvtapkir-lgtm/court-board-trackers">github.com/virenvtapkir-lgtm/court-board-trackers</a> and keeps a copy in your browser; after that it talks to bombayhighcourt.gov.in and reads the shared board record from the same GitHub page. Your matters are not sent anywhere else, with two exceptions you choose yourself: if you share your list with a clerk or junior, it goes through a free relay service (ntfy.sh), encrypted so that only people with your link can read it; and a court report is sent to the author only if you tick the share box.
     Your matters are saved only in your browser for the day. Not an official tool: always confirm the position in court.
-    Works for the Principal Seat (Bombay) and the Aurangabad, Nagpur, Goa and Kolhapur benches. While it runs, the site in that browser is switched to the benches you track. Version 1.5, updates itself.</p>
+    Works for the Principal Seat (Bombay) and the Aurangabad, Nagpur, Goa and Kolhapur benches. While it runs, the site in that browser is switched to the benches you track. Version 1.7, updates itself.</p>
 </div>
 <script>
   const code = document.getElementById('bm').getAttribute('href');
