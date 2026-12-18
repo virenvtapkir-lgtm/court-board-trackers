@@ -30,6 +30,28 @@
   #ok{font-size:13px;color:#2d6a3e;margin-left:6px}
   button.ghost{background:transparent;color:inherit;border:1px solid #cfccc4}
 </style>
+<style id="phone-css">
+  details.ph{border:1px solid #e3e0d8;border-radius:10px;padding:0 14px;margin:8px 0;background:#fbfaf7}
+  details.ph[open]{padding-bottom:6px}
+  details.ph summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:16px}
+  ol.steps{padding-left:22px;margin:4px 0}
+  ol.steps li{margin:0 0 12px}
+  p.run{margin:14px 0 4px}
+  b.k{display:inline-block;min-width:1.4em;text-align:center;border:1px solid #cfccc4;border-radius:6px;padding:0 4px;background:#fff;font-weight:600}
+  svg.ic{width:20px;height:20px;vertical-align:-4px;color:#1f5fa8;border:1px solid #cfccc4;border-radius:6px;background:#fff;padding:1px}
+  .copy2{font:inherit;font-size:15px;padding:7px 12px;border-radius:8px;border:1px solid #1f5fa8;background:#1f5fa8;color:#fff;cursor:pointer}
+  .ok2{color:#2d7a46;font-weight:600}
+  .mock{max-width:300px;margin:8px 0 2px;padding-top:22px !important;border:1px solid #d6d3cb;border-radius:12px;background:#fff;padding:10px 12px;font-size:13px;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .mock .mt{font-weight:600;margin-bottom:6px}
+  .mock .ml{color:#6b6a65;font-size:11px;margin-top:4px}
+  .mock .mf{border:1px solid #cfccc4;border-radius:7px;padding:5px 8px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+  .mock .ms{padding:6px 2px;border-top:1px solid #eee}
+  .mock .ms small{color:#6b6a65}
+  .mock .ms.g{color:#6b6a65}
+  .mock .cur{color:#1f5fa8;animation:bl 1s steps(1) infinite}
+  @keyframes bl{50%{opacity:0}}
+  .mock .mc{position:absolute;right:8px;top:6px;font-size:10px;color:#9a988f;text-transform:uppercase;letter-spacing:.05em}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -52,16 +74,48 @@
     <p class="small"><b>Already have a BHC Tracker bookmark from before?</b> Replace it with this one once (drag the new button, or paste the new code into your old bookmark). After that, updates come by themselves.</p>
   </div>
 
-  <div class="card">
-    <h2>On a phone</h2>
-    <p class="small" style="margin:0 0 8px">The tracker works on phones and the cards stack to fit the screen. You can't drag a button on a phone, so set the bookmark up by hand once:</p>
-    <ol>
-      <li>On this page, tap <b>Copy bookmark code</b> above.</li>
-      <li><b>Android (Chrome):</b> bookmark any page with the ☆ in the ⋮ menu, then open <b>Bookmarks</b>, edit that bookmark, name it <b>BHC Tracker</b>, and paste the code in place of its address.<br>
-        <b>iPhone (Safari):</b> bookmark any page with the share button → <b>Add Bookmark</b>, then open <b>Bookmarks</b> → <b>Edit</b>, tap it, name it <b>BHC Tracker</b>, and paste the code in place of its address.</li>
-      <li>To run it: open any page of bombayhighcourt.gov.in. On Android, type <b>BHC Tracker</b> in the address bar and tap the bookmark that shows up. On iPhone, open <b>Bookmarks</b> and tap <b>BHC Tracker</b>.</li>
-    </ol>
-    <p class="small" style="margin:8px 0 0">With no internet signal, the bookmark runs the last version it saved on your phone. Keep the screen on with the tracker open: phones pause pages in the background or when the screen locks, so it only updates and beeps or vibrates while it is on screen. Desktop alerts don't work on phones.</p>
+  <div class="card" id="phone">
+    <h2>On a phone: set it up once (about 2 minutes)</h2>
+    <p class="small" style="margin:0 0 10px">On a phone you can't drag the button, so you make the bookmark yourself: save any page as a bookmark, then replace its address with the tracker's code. Open the steps for your phone:</p>
+    <details class="ph" id="ph-android">
+      <summary>Android phone (Chrome)</summary>
+      <ol class="steps">
+        <li><b>Open this page in Chrome.</b> If you came here from WhatsApp, tap <b class="k">⋮</b> at the top right and choose <b>Open in Chrome</b> first.</li>
+        <li>Tap <button type="button" class="copy2">Copy bookmark code</button> <span class="ok2"></span><br><span class="small">The code is now on your phone's clipboard, ready to paste.</span></li>
+        <li>Tap <b class="k">⋮</b> at the top right of Chrome, then tap the star <b class="k">☆</b> at the top of the menu. Chrome saves this page as a bookmark and shows <b>Bookmarked</b> at the bottom of the screen. Tap <b>Edit</b> on that bar.
+          <br><span class="small">Missed it? Tap <b class="k">⋮</b> → <b>Bookmarks</b> → <b>Mobile bookmarks</b>, then tap <b class="k">⋮</b> next to this page → <b>Edit</b>.</span></li>
+        <li>In <b>Name</b>, delete what is there and type <b>BHC Tracker</b>.</li>
+        <li>In <b>URL</b>, delete everything. Then press and hold in the empty box and tap <b>Paste</b>. The address should now start with <code>javascript:</code>
+          <div class="mock"><div class="mt">Edit bookmark</div><div class="ml">Name</div><div class="mf">BHC Tracker</div><div class="ml">URL</div><div class="mf">javascript:(async()%3D%3E%7Bconst…</div><div class="mc">Illustration</div></div></li>
+        <li>Tap the back arrow <b class="k">←</b> at the top left. The bookmark saves by itself.</li>
+      </ol>
+      <p class="run"><b>Every court day, to run it:</b></p>
+      <ol class="steps" start="7">
+        <li>Open <b>bombayhighcourt.gov.in</b> in Chrome.</li>
+        <li>Tap the address bar at the top and type <b>BHC Tracker</b>. In the list that drops down, tap the line with the star <b class="k">☆</b> called <b>BHC Tracker</b> (not the Google search line). The page turns into your tracker.
+          <div class="mock"><div class="mf">BHC Tracker<span class="cur">|</span></div><div class="ms">☆ <b>BHC Tracker</b><br><small>javascript:(async()…</small></div><div class="ms g">🔍 BHC tracker <small>Google search</small></div><div class="mc">Illustration</div></div></li>
+      </ol>
+    </details>
+    <details class="ph" id="ph-iphone">
+      <summary>iPhone (Safari)</summary>
+      <ol class="steps">
+        <li><b>Open this page in Safari.</b> If you came here from WhatsApp or another app, tap the Safari icon or <b>Open in Safari</b> first.</li>
+        <li>Tap <button type="button" class="copy2">Copy bookmark code</button> <span class="ok2"></span><br><span class="small">The code is now on your phone's clipboard, ready to paste.</span></li>
+        <li>Tap the Share button <svg class="ic" viewBox="0 0 24 24" aria-label="Share"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="2"/></svg> (at the bottom; on newer iPhones tap <b class="k">•••</b> first, then <b>Share</b>). Scroll down, tap <b>Add Bookmark</b>, change the name to <b>BHC Tracker</b>, and tap <b>Save</b>.</li>
+        <li>Tap the Bookmarks button <svg class="ic" viewBox="0 0 24 24" aria-label="Bookmarks"><path d="M12 6.5C10 4.8 7 4.5 3.5 5v13c3.5-.5 6.5-.2 8.5 1.5 2-1.7 5-2 8.5-1.5V5C17 4.5 14 4.8 12 6.5Zm0 0v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> (on newer iPhones: <b class="k">•••</b> → <b>Bookmarks</b>). Tap <b>Edit</b> at the bottom right, then tap <b>BHC Tracker</b> in the list.</li>
+        <li>Tap the address line under the name, tap <b class="k">ⓧ</b> to clear it, then press and hold in the empty line and tap <b>Paste</b>. It should now start with <code>javascript:</code>
+          <div class="mock"><div class="mt">Edit Bookmark</div><div class="mf">BHC Tracker</div><div class="mf">javascript:(async()%3D%3E%7Bconst…</div><div class="mc">Illustration</div></div></li>
+        <li>Tap <b>Done</b> on the keyboard, go back, and tap <b>Done</b> again.</li>
+      </ol>
+      <p class="run"><b>Every court day, to run it:</b></p>
+      <ol class="steps" start="7">
+        <li>Open <b>bombayhighcourt.gov.in</b> in Safari.</li>
+        <li>Tap the address bar and type <b>BHC Tracker</b>. Under <b>Bookmarks and History</b>, tap <b>BHC Tracker</b>. The page turns into your tracker.
+          <br><span class="small">Or tap the Bookmarks button <svg class="ic" viewBox="0 0 24 24" aria-label="Bookmarks"><path d="M12 6.5C10 4.8 7 4.5 3.5 5v13c3.5-.5 6.5-.2 8.5 1.5 2-1.7 5-2 8.5-1.5V5C17 4.5 14 4.8 12 6.5Zm0 0v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> and tap <b>BHC Tracker</b>.</span></li>
+      </ol>
+    </details>
+    <p class="small" style="margin:12px 0 4px"><b>Page didn't change?</b> Open the bookmark to edit it again and check that its address starts with <code>javascript:</code>. Some phones drop that word when pasting: type <code>javascript:</code> back in at the very start. Also check that you ran it on bombayhighcourt.gov.in, not on this page.</p>
+    <p class="small" style="margin:8px 0 0">With no internet signal, the bookmark runs the last version it saved on your phone. Keep the screen on with the tracker open: phones pause pages in the background or when the screen locks, so it only updates and beeps while it is on screen. Desktop alerts don't work on phones.</p>
   </div>
 
   <div class="card">
@@ -198,6 +252,22 @@ Pooniwalla 27</pre>
       t.remove();
     }
   };
+</script>
+<script id="phone-js">
+  (() => {
+    const ua = navigator.userAgent, id = /iPhone|iPad|iPod/.test(ua) ? 'ph-iphone' : /Android/.test(ua) ? 'ph-android' : null;
+    if (id) document.getElementById(id).open = true;
+    const code = document.getElementById('bm').getAttribute('href');
+    document.querySelectorAll('.copy2').forEach(b => b.addEventListener('click', async () => {
+      const ok = b.nextElementSibling;
+      try { await navigator.clipboard.writeText(code); ok.textContent = 'Copied.'; }
+      catch (e) {
+        const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); ok.textContent = 'Copied.'; } catch (e2) { ok.textContent = 'Copy failed: use the button above.'; }
+        t.remove();
+      }
+    }));
+  })();
 </script>
 </body>
 </html>
