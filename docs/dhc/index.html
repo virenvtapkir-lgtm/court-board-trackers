@@ -30,28 +30,6 @@
   #ok{font-size:13px;color:#2d6a3e;margin-left:6px}
   button.ghost{background:transparent;color:inherit;border:1px solid #cfccc4}
 </style>
-<style id="phone-css">
-  details.ph{border:1px solid #e3e0d8;border-radius:10px;padding:0 14px;margin:8px 0;background:#fbfaf7}
-  details.ph[open]{padding-bottom:6px}
-  details.ph summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:16px}
-  ol.steps{padding-left:22px;margin:4px 0}
-  ol.steps li{margin:0 0 12px}
-  p.run{margin:14px 0 4px}
-  b.k{display:inline-block;min-width:1.4em;text-align:center;border:1px solid #cfccc4;border-radius:6px;padding:0 4px;background:#fff;font-weight:600}
-  svg.ic{width:20px;height:20px;vertical-align:-4px;color:#1f5fa8;border:1px solid #cfccc4;border-radius:6px;background:#fff;padding:1px}
-  .copy2{font:inherit;font-size:15px;padding:7px 12px;border-radius:8px;border:1px solid #1f5fa8;background:#1f5fa8;color:#fff;cursor:pointer}
-  .ok2{color:#2d7a46;font-weight:600}
-  .mock{max-width:300px;margin:8px 0 2px;padding-top:22px !important;border:1px solid #d6d3cb;border-radius:12px;background:#fff;padding:10px 12px;font-size:13px;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-  .mock .mt{font-weight:600;margin-bottom:6px}
-  .mock .ml{color:#6b6a65;font-size:11px;margin-top:4px}
-  .mock .mf{border:1px solid #cfccc4;border-radius:7px;padding:5px 8px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,monospace;font-size:12px}
-  .mock .ms{padding:6px 2px;border-top:1px solid #eee}
-  .mock .ms small{color:#6b6a65}
-  .mock .ms.g{color:#6b6a65}
-  .mock .cur{color:#1f5fa8;animation:bl 1s steps(1) infinite}
-  @keyframes bl{50%{opacity:0}}
-  .mock .mc{position:absolute;right:8px;top:6px;font-size:10px;color:#9a988f;text-transform:uppercase;letter-spacing:.05em}
-</style>
 <style id="design-refresh">
 :root{--ink:#18212f;--ink2:#465062;--ink3:#6b7385;--line:#e4e7ec;--navy:#16233b;--accent:#2557a7}
 body{background:#f2f4f7;color:var(--ink);-webkit-font-smoothing:antialiased;border-top:6px solid #203a63}
@@ -74,6 +52,28 @@ footer{color:var(--ink3);border-top:1px solid var(--line);padding-top:14px}
 input,textarea,select{border-color:#d0d5dd!important;border-radius:10px!important}
 input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(37,87,167,.3);outline-offset:1px}
 @media (max-width:560px){.wrap{padding:22px 14px 48px}.card{padding:16px}.bm{display:block;text-align:center}.btn{display:block;text-align:center;margin:8px 0}}
+</style>
+<style id="phone-css">
+  details.ph{border:1px solid #e3e0d8;border-radius:10px;padding:0 14px;margin:8px 0;background:#fbfaf7}
+  details.ph[open]{padding-bottom:6px}
+  details.ph summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:16px}
+  ol.steps{padding-left:22px;margin:4px 0}
+  ol.steps li{margin:0 0 12px}
+  p.run{margin:14px 0 4px}
+  b.k{display:inline-block;min-width:1.4em;text-align:center;border:1px solid #cfccc4;border-radius:6px;padding:0 4px;background:#fff;font-weight:600}
+  svg.ic{width:20px;height:20px;vertical-align:-4px;color:var(--accent,#1f5fa8);border:1px solid #cfccc4;border-radius:6px;background:#fff;padding:1px}
+  .copy2{font:inherit;font-size:15px;padding:7px 12px;border-radius:8px;border:1px solid var(--accent,#1f5fa8);background:var(--accent,#1f5fa8);color:#fff;cursor:pointer}
+  .ok2{color:#2d7a46;font-weight:600}
+  .mock{max-width:300px;margin:8px 0 2px;padding-top:22px !important;border:1px solid #d6d3cb;border-radius:12px;background:#fff;padding:10px 12px;font-size:13px;position:relative;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+  .mock .mt{font-weight:600;margin-bottom:6px}
+  .mock .ml{color:#6b6a65;font-size:11px;margin-top:4px}
+  .mock .mf{border:1px solid #cfccc4;border-radius:7px;padding:5px 8px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+  .mock .ms{padding:6px 2px;border-top:1px solid #eee}
+  .mock .ms small{color:#6b6a65}
+  .mock .ms.g{color:#6b6a65}
+  .mock .cur{color:var(--accent,#1f5fa8);animation:bl 1s steps(1) infinite}
+  @keyframes bl{50%{opacity:0}}
+  .mock .mc{position:absolute;right:8px;top:6px;font-size:10px;color:#9a988f;text-transform:uppercase;letter-spacing:.05em}
 </style>
 </head>
 <body>
