@@ -62,6 +62,26 @@ def read_mailbox(key):
     return list(subs.values())[:MAX_SUBS]
 
 
+def reg_pos(seq, g):
+    """Where a Bombay list has got to in its ordinary run: items called again from earlier (kept back,
+    recalled) don't move it back, and a big jump ahead counts once the board carries on from there."""
+    reg = pend = None
+    for x in seq:
+        q = grp('bhc', x[1])
+        if not q or q[0] != g:
+            continue
+        n = q[1]
+        if pend is not None:
+            if n > pend:
+                reg = pend
+            pend = None
+        if reg is None or reg < n <= reg + 15:
+            reg = n
+        elif n > reg:
+            pend = n
+    return reg
+
+
 def grp(c, v):
     """Item number groups: Bombay 900+ supplementary, 500s production, else regular; Delhi letter + number."""
     v = str(v or '').strip().upper()
@@ -133,7 +153,12 @@ def judge(m, today, boards):
     cur = grp(c, cur_s)
     if not cur or cur[0] != me[0]:
         return None
-    gap = me[1] - cur[1]
+    pos = cur[1]
+    if c == 'bhc':
+        rp = reg_pos(ct['seq'], me[0])
+        if rp is not None and rp > pos and cur[1] != me[1]:
+            pos, cur_s = rp, str(rp)  # an earlier item called again: count from where the list has reached
+    gap = me[1] - pos
     near = max(1, min(30, int(m.get('near') or 10)))
     who = m.get('n') or ''
     if gap == 0:
