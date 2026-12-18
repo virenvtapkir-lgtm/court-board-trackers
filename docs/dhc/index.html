@@ -106,7 +106,47 @@ Jasmeet Singh R5</pre>
   #fb .fbrow>div{flex:1 1 200px}
   #fbmsg{font-size:13px;margin-left:8px}
   #fbmsg.ok{color:#2d6a3e} #fbmsg.err{color:#9a3b1f}
+  #wa .warow{display:flex;gap:8px;flex-wrap:wrap}
+  #wa .warow button{border-radius:99px;padding:9px 16px;min-height:40px}
+  #wa input{font:inherit;font-size:16px;width:100%;max-width:320px;border:1px solid #cfccc4;border-radius:8px;padding:8px 10px;background:#fff;color:#1c1c1a}
+  #wa label{display:block;font-size:13px;color:#4a4945;margin:12px 0 4px}
+  #wamsg{font-size:13px;color:#9a3b1f;margin-top:6px}
 </style>
+<div class="card" id="wa" data-page="DHC">
+  <h2 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">WhatsApp updates <span style="font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;background:#fff1cc;color:#7a5600;border-radius:99px;padding:3px 9px">Under construction</span></h2>
+  <p class="small" style="margin:0 0 10px">We are looking at sending tracker updates to WhatsApp, such as a message when your matter is a few items away. Would you use it?</p>
+  <label for="wawho" style="margin-top:0">Your name (optional)</label><input id="wawho" maxlength="120" autocomplete="name">
+  <div class="warow" style="margin-top:12px"><button type="button" class="ghost" data-wa="Yes">Yes, I'd use it</button><button type="button" class="ghost" data-wa="Maybe">Maybe</button><button type="button" class="ghost" data-wa="No">No</button></div>
+  <div id="wamsg" role="status"></div>
+</div>
+<script>
+(() => {
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd8wGJ_sKbPfaLxUR_NRYMOimeq_WY3j3iizt1X2kU9EzaTvg/';
+  const $ = id => document.getElementById(id), box = $('wa'), page = box.dataset.page, msg = $('wamsg'), KEY = 'waPoll';
+  const done = a => {
+    box.querySelector('.warow').innerHTML = '<span class="small">Thank you. You answered <b>' + a + '</b>.</span>';
+    $('wawho').style.display = 'none'; box.querySelector('label[for=wawho]').style.display = 'none';
+  };
+  try { const a = localStorage.getItem(KEY); if (a) done(a); } catch (e) { /* storage blocked */ }
+  box.querySelectorAll('button[data-wa]').forEach(b => b.onclick = async () => {
+    const a = b.dataset.wa, f = new URLSearchParams();
+    f.set('entry.779935683', page === 'DHC' ? 'Delhi HC' : 'BHC');
+    f.set('entry.1869582273', 'WhatsApp updates poll');
+    f.set('entry.355932989', $('wawho').value.trim().slice(0, 120));
+    f.set('entry.866870448', a + ' (asked on the install page)');
+    box.querySelectorAll('button[data-wa]').forEach(x => { x.disabled = true; }); msg.textContent = 'Sending…';
+    try {
+      await fetch(FORM + 'formResponse', { method: 'POST', mode: 'no-cors', body: f });
+      try { localStorage.setItem(KEY, a); } catch (e) { /* ignore */ }
+      msg.textContent = ''; done(a);
+    } catch (e) {
+      box.querySelectorAll('button[data-wa]').forEach(x => { x.disabled = false; });
+      msg.textContent = 'Could not send from here. A form will open with your answer filled in: tap Submit there.';
+      window.open(FORM + 'viewform?usp=pp_url&' + f.toString(), '_blank', 'noopener');
+    }
+  });
+})();
+</script>
 <div class="card" id="fb" data-page="DHC">
   <h2>Feedback</h2>
   <p class="small" style="margin:0 0 4px">Found a problem, a court it reads wrongly, or something you'd like it to do? Write it here and tap <b>Send feedback</b>. It goes straight to the author. No sign-in needed, and only the author can read it.</p>
