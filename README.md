@@ -2,7 +2,7 @@
 
 Latest scripts for the BHC Board Tracker and DHC Board Tracker bookmarks. The bookmarks load these files each time they are clicked, so colleagues get updates without re-installing.
 
-The public install pages and guides moved to BoardWatch: https://virenvtapkir-lgtm.github.io/boardwatch/ (the old pages under `docs/` now redirect there).
+The public install pages and guides moved to BoardWatch: https://board-watch.github.io/ (the old pages under `docs/` now redirect there).
 
 - `bhc-tracker.js`: Bombay High Court display boards (principal seat and benches)
 - `dhc-tracker.js`: Delhi High Court display board
