@@ -41,14 +41,23 @@
     },
     "benches": {
       "N": {
-        "work": {"2026-12-19": "Nagpur Bench works (in lieu of 18 Sep 2026, Mahalaxmi/Gauri Pujan)"},
+        "work": {
+          "2026-12-19": "Nagpur Bench works (in lieu of 18 Sep 2026, Mahalaxmi/Gauri Pujan)"
+        },
         "holidays": {}
       },
       "A": {
-        "work": {"2027-09-06": "Aurangabad Bench works (in lieu of 17 Sep 2027)"},
-        "holidays": {"2027-09-17": "Marathwada Mukti Sangram Din (Aurangabad Bench)"}
+        "work": {
+          "2027-09-06": "Aurangabad Bench works (in lieu of 17 Sep 2027)"
+        },
+        "holidays": {
+          "2027-09-17": "Marathwada Mukti Sangram Din (Aurangabad Bench)"
+        }
       },
-      "K": {"work": {}, "holidays": {}},
+      "K": {
+        "work": {},
+        "holidays": {}
+      },
       "G": {
         "work": {
           "2027-07-17": "Goa works (in lieu of a Goa holiday)",
@@ -62,7 +71,10 @@
           "2027-12-23": "Holiday (Goa)"
         }
       },
-      "B": {"work": {}, "holidays": {}}
+      "B": {
+        "work": {},
+        "holidays": {}
+      }
     }
   },
   "dhc": {
@@ -146,5 +158,46 @@
       "2027-12-20..2028-01-01": "Christmas and New Year holidays (vacation benches may sit)"
     },
     "working_saturdays": {}
+  },
+  "hours": {
+    "_about": "Usual sitting hours per court (key = court in sitting.json; 'bhc-other' covers the Bombay HC benches outside Bombay). New courts (for example Karnataka HC benches) add their own keys. Times are IST, 24-hour.",
+    "bhc-B": {
+      "start": "11:00",
+      "lunch": [
+        "14:00",
+        "15:00"
+      ],
+      "end": "17:00",
+      "production": "15:00",
+      "src": "Cause lists of the principal seat say 'AT 11:00 AM' (production lists 'AT 3:00 PM'); lunch 2 to 3 PM and rising at 5 PM confirmed by V"
+    },
+    "bhc-other": {
+      "start": "10:30",
+      "lunch": [
+        "13:30",
+        "14:30"
+      ],
+      "end": "16:30",
+      "production": "15:00",
+      "src": "Nagpur, Aurangabad, Kolhapur and Goa cause lists say 'AT 10:30 AM' and afternoon lists 'AT 2:30 PM'; benches rise at 4:30 PM (V)"
+    },
+    "dhc": {
+      "start": "10:30",
+      "lunch": [
+        "13:30",
+        "14:30"
+      ],
+      "end": "16:30",
+      "src": "Delhi HC notification of 14 May 2025: benches sit 10:30 AM to 1:30 PM and 2:30 PM to 4:30 PM"
+    },
+    "sc": {
+      "start": "10:30",
+      "lunch": [
+        "13:00",
+        "14:00"
+      ],
+      "end": "16:00",
+      "src": "Supreme Court benches sit 10:30 AM to 4 PM with lunch 1 to 2 PM"
+    }
   }
 }
