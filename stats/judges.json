@@ -1,0 +1,3650 @@
+{
+ "bhc-A|ABHAY S WAGHWASE J": {
+  "days": 1,
+  "start": "10:12",
+  "rises": "13:15",
+  "latestRise": "13:15",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "13:15",
+    "moved": 0,
+    "span": 183,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:12",
+    "items": 13,
+    "busy": 160,
+    "began": "10:35",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-A|AJIT B KADETHANKAR J": {
+  "days": 2,
+  "start": "14:12",
+  "rises": "17:23",
+  "latestRise": "18:12",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "18:12",
+    "rise": "18:12",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": "18:12",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "16:35",
+    "moved": 0,
+    "span": 383,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:12",
+    "items": 67,
+    "busy": 300,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-A|HITEN S VENEGAVKAR J": {
+  "days": 2,
+  "start": "13:36",
+  "rises": "17:06",
+  "latestRise": "18:12",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "18:12",
+    "moved": 0,
+    "span": 90,
+    "oot": 0,
+    "prod": null,
+    "supp": "16:42",
+    "items": 2,
+    "busy": 48,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:30",
+    "rise": "16:00",
+    "moved": 0,
+    "span": 330,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:30",
+    "items": 51,
+    "busy": 235,
+    "began": "11:10",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-A|KISHORE C SANT J": {
+  "days": 1,
+  "start": "15:35",
+  "rises": "15:35",
+  "latestRise": "15:35",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "15:35",
+    "rise": "15:35",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": "15:35",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "10:12",
+    "full": false
+   }
+  }
+ },
+ "bhc-A|KISHORE C SANT JITENDRA SHANTILAL JAIN JJ": {
+  "days": 2,
+  "start": "13:27",
+  "rises": "16:06",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": "14:55",
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "15:30",
+    "moved": 0,
+    "span": 318,
+    "oot": 0,
+    "prod": "14:55",
+    "supp": "10:12",
+    "items": 46,
+    "busy": 205,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-A|KISHORE C SANT R M JOSHI JJ": {
+  "days": 1,
+  "start": "14:20",
+  "rises": "14:20",
+  "latestRise": "14:20",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "14:20",
+    "rise": "14:20",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": "14:20",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "10:12",
+    "full": false
+   }
+  }
+ },
+ "bhc-A|MANJUSHA AJAY DESHPANDE J": {
+  "days": 2,
+  "start": "13:31",
+  "rises": "16:36",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:21",
+    "rise": "16:30",
+    "moved": 0,
+    "span": 369,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:21",
+    "items": 77,
+    "busy": 245,
+    "began": "11:00",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-A|N B SURYAWANSHI ABASAHEB D SHINDE JJ": {
+  "days": 2,
+  "start": "13:38",
+  "rises": "16:39",
+  "latestRise": "17:24",
+  "itemsPerHour": 14.2,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 1.5,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 0,
+    "span": 42,
+    "oot": 1,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "15:55",
+    "moved": 76,
+    "span": 320,
+    "oot": 2,
+    "prod": null,
+    "supp": "10:35",
+    "items": 74,
+    "busy": 200,
+    "began": "11:25",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-A|R M JOSHI J": {
+  "days": 2,
+  "start": "13:31",
+  "rises": "16:33",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:21",
+    "rise": "16:25",
+    "moved": 0,
+    "span": 364,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:21",
+    "items": 104,
+    "busy": 300,
+    "began": "10:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-A|SACHIN S DESHMUKH J": {
+  "days": 1,
+  "start": "10:21",
+  "rises": "16:15",
+  "latestRise": "16:15",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:21",
+    "rise": "16:15",
+    "moved": 0,
+    "span": 354,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:21",
+    "items": 28,
+    "busy": 195,
+    "began": "10:35",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-A|SANDIPKUMAR C MORE VAISHALI PATIL JADHAV JJ": {
+  "days": 2,
+  "start": "13:27",
+  "rises": "16:56",
+  "latestRise": "17:10",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "17:10",
+    "moved": 0,
+    "span": 418,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:12",
+    "items": 26,
+    "busy": 290,
+    "began": "11:05",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-A|SANDIPKUMAR C MORE VAISHALI PATIL JJ": {
+  "days": 2,
+  "start": "14:04",
+  "rises": "17:12",
+  "latestRise": "17:24",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "17:24",
+    "rise": "17:24",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": "17:24",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:45",
+    "rise": "17:00",
+    "moved": 0,
+    "span": 375,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:45",
+    "items": 14,
+    "busy": 275,
+    "began": "10:50",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-A|SANJAY A DESHMUKH J": {
+  "days": 2,
+  "start": "13:27",
+  "rises": "16:59",
+  "latestRise": "17:24",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 0,
+    "span": 42,
+    "oot": 0,
+    "prod": null,
+    "supp": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "16:35",
+    "moved": 0,
+    "span": 383,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:12",
+    "items": 11,
+    "busy": 250,
+    "began": "10:55",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-A|SIDDHESHWAR SUNDARRAO THOMBRE J": {
+  "days": 2,
+  "start": "13:27",
+  "rises": "18:49",
+  "latestRise": "19:13",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0.5,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "19:13",
+    "moved": 0,
+    "span": 151,
+    "oot": 1,
+    "prod": null,
+    "supp": "17:24",
+    "items": 1,
+    "busy": 109,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "18:25",
+    "moved": 0,
+    "span": 493,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:12",
+    "items": 69,
+    "busy": 355,
+    "began": "10:55",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-A|SUSHIL M GHODESWAR J": {
+  "days": 1,
+  "start": "10:12",
+  "rises": "15:20",
+  "latestRise": "15:20",
+  "itemsPerHour": 0.2,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "15:20",
+    "moved": 1,
+    "span": 308,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:12",
+    "items": 63,
+    "busy": 165,
+    "began": "11:05",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|A S GADKARI AJAY SHARMA JJ": {
+  "days": 2,
+  "start": "13:31",
+  "rises": "16:58",
+  "latestRise": "17:15",
+  "itemsPerHour": 8.3,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 3,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:21",
+    "rise": "17:15",
+    "moved": 57,
+    "span": 414,
+    "oot": 6,
+    "prod": null,
+    "supp": null,
+    "items": 78,
+    "busy": 250,
+    "began": "11:25",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|ABHAY AHUJA J": {
+  "days": 2,
+  "start": "13:31",
+  "rises": "17:37",
+  "latestRise": "17:50",
+  "itemsPerHour": 2.4,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 2.5,
+  "productionAt": "17:50",
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 0,
+    "span": 42,
+    "oot": 1,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:21",
+    "rise": "17:50",
+    "moved": 18,
+    "span": 449,
+    "oot": 4,
+    "prod": "17:50",
+    "supp": "10:21",
+    "items": 24,
+    "busy": 295,
+    "began": "11:25",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|AMIT BORKAR J": {
+  "days": 2,
+  "start": "13:43",
+  "rises": "14:48",
+  "latestRise": "16:42",
+  "itemsPerHour": 9.2,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 5.5,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:45",
+    "rise": "12:55",
+    "moved": 20,
+    "span": 130,
+    "oot": 11,
+    "prod": null,
+    "supp": "10:45",
+    "items": 58,
+    "busy": 110,
+    "began": "11:05",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|ARIF S DOCTOR J": {
+  "days": 2,
+  "start": "13:33",
+  "rises": "17:02",
+  "latestRise": "17:24",
+  "itemsPerHour": 5.0,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 2,
+  "productionAt": "15:00",
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 0,
+    "span": 42,
+    "oot": 1,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:25",
+    "rise": "16:40",
+    "moved": 31,
+    "span": 375,
+    "oot": 3,
+    "prod": "15:00",
+    "supp": "10:25",
+    "items": 46,
+    "busy": 255,
+    "began": "11:25",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|ARUN R PEDNEKER J": {
+  "days": 1,
+  "start": "10:55",
+  "rises": "15:10",
+  "latestRise": "15:10",
+  "itemsPerHour": 9.9,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 5,
+  "productionAt": "15:00",
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:55",
+    "rise": "15:10",
+    "moved": 42,
+    "span": 255,
+    "oot": 5,
+    "prod": "15:00",
+    "supp": "11:30",
+    "items": 41,
+    "busy": 155,
+    "began": "11:20",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|B P COLABAWALLA FARHAN P DUBASH JJ": {
+  "days": 1,
+  "start": "11:00",
+  "rises": "15:55",
+  "latestRise": "15:55",
+  "itemsPerHour": 5.3,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 4,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "11:00",
+    "rise": "15:55",
+    "moved": 26,
+    "span": 295,
+    "oot": 4,
+    "prod": null,
+    "supp": null,
+    "items": 29,
+    "busy": 215,
+    "began": "11:10",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|BHARATI DANGRE ASHISH SAHADEV CHAVAN JJ": {
+  "days": 2,
+  "start": "13:36",
+  "rises": "16:52",
+  "latestRise": "17:24",
+  "itemsPerHour": 2.7,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0.5,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 0,
+    "span": 42,
+    "oot": 0,
+    "prod": null,
+    "supp": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:30",
+    "rise": "16:20",
+    "moved": 16,
+    "span": 350,
+    "oot": 1,
+    "prod": null,
+    "supp": "10:30",
+    "items": 20,
+    "busy": 65,
+    "began": "12:25",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|DR M S DESHPANDE REGISTRAR JUDL I": {
+  "days": 1,
+  "start": "16:42",
+  "rises": "16:42",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   }
+  }
+ },
+ "bhc-B|FIRDOSH PHIROZE POONIWALLA J": {
+  "days": 2,
+  "start": "13:36",
+  "rises": "16:43",
+  "latestRise": "16:45",
+  "itemsPerHour": 1.3,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:30",
+    "rise": "16:45",
+    "moved": 8,
+    "span": 375,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:30",
+    "items": 16,
+    "busy": 210,
+    "began": "11:25",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|G S KULKARNI DR NEELA KEDAR GOKHALE JJ": {
+  "days": 1,
+  "start": "10:12",
+  "rises": "15:20",
+  "latestRise": "15:20",
+  "itemsPerHour": 6.2,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 2,
+  "productionAt": "15:15",
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "15:20",
+    "moved": 32,
+    "span": 308,
+    "oot": 2,
+    "prod": "15:15",
+    "supp": "10:12",
+    "items": 17,
+    "busy": 75,
+    "began": "11:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|G S KULKARNI DR NEELA KEDAR GOKHALE MS AARTI A SATHE JJ": {
+  "days": 1,
+  "start": "16:42",
+  "rises": "16:42",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   }
+  }
+ },
+ "bhc-B|GAUTAM A ANKHAD J": {
+  "days": 1,
+  "start": "10:35",
+  "rises": "12:05",
+  "latestRise": "12:05",
+  "itemsPerHour": 12.0,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 4,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "12:05",
+    "moved": 18,
+    "span": 90,
+    "oot": 4,
+    "prod": null,
+    "supp": null,
+    "items": 22,
+    "busy": 55,
+    "began": "11:10",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|KAMAL KHATA J": {
+  "days": 2,
+  "start": "13:51",
+  "rises": "16:31",
+  "latestRise": "16:42",
+  "itemsPerHour": 5.2,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0.5,
+  "productionAt": "15:10",
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "11:00",
+    "rise": "16:20",
+    "moved": 28,
+    "span": 320,
+    "oot": 1,
+    "prod": "15:10",
+    "supp": "11:00",
+    "items": 54,
+    "busy": 215,
+    "began": "11:30",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|M M SATHAYE J": {
+  "days": 2,
+  "start": "13:33",
+  "rises": "15:08",
+  "latestRise": "16:42",
+  "itemsPerHour": 3.5,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:25",
+    "rise": "13:35",
+    "moved": 11,
+    "span": 190,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:25",
+    "items": 13,
+    "busy": 145,
+    "began": "11:10",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|M S KARNIK SANDESH DADASAHEB PATIL JJ": {
+  "days": 2,
+  "start": "13:53",
+  "rises": "16:59",
+  "latestRise": "17:24",
+  "itemsPerHour": 11.5,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 1,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 1,
+    "span": 42,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "11:05",
+    "rise": "16:35",
+    "moved": 63,
+    "span": 330,
+    "oot": 2,
+    "prod": null,
+    "supp": "11:05",
+    "items": 83,
+    "busy": 250,
+    "began": "11:15",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|MADHAV J JAMDAR J": {
+  "days": 2,
+  "start": "13:46",
+  "rises": "19:06",
+  "latestRise": "19:13",
+  "itemsPerHour": 5.3,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0.5,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "19:13",
+    "moved": 24,
+    "span": 151,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 5,
+    "busy": 109,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:50",
+    "rise": "19:00",
+    "moved": 9,
+    "span": 490,
+    "oot": 1,
+    "prod": null,
+    "supp": "10:50",
+    "items": 63,
+    "busy": 370,
+    "began": "11:35",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|MANISH PITALE M M SATHAYE JJ": {
+  "days": 2,
+  "start": "15:46",
+  "rises": "15:46",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "14:50",
+    "rise": "14:50",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "10:12",
+    "full": false
+   }
+  }
+ },
+ "bhc-B|MANISH PITALE SHREERAM VINAYAK SHIRSAT JJ": {
+  "days": 1,
+  "start": "10:45",
+  "rises": "12:35",
+  "latestRise": "12:35",
+  "itemsPerHour": 1.1,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 1,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:45",
+    "rise": "12:35",
+    "moved": 2,
+    "span": 110,
+    "oot": 1,
+    "prod": null,
+    "supp": "10:45",
+    "items": 6,
+    "busy": 80,
+    "began": "11:15",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|MILIND N JADHAV J": {
+  "days": 2,
+  "start": "13:27",
+  "rises": "17:07",
+  "latestRise": "17:24",
+  "itemsPerHour": 4.4,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0.5,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 3,
+    "span": 42,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "16:50",
+    "moved": 29,
+    "span": 398,
+    "oot": 1,
+    "prod": null,
+    "supp": null,
+    "items": 22,
+    "busy": 190,
+    "began": "12:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|MRS KAVITA Y AMBEKAR COMPANY REGISTRAR TESTAMENTARY REGISTRAR": {
+  "days": 1,
+  "start": "16:42",
+  "rises": "16:42",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   }
+  }
+ },
+ "bhc-B|MS GAURI GODSE J": {
+  "days": 2,
+  "start": "13:36",
+  "rises": "17:19",
+  "latestRise": "17:24",
+  "itemsPerHour": 5.0,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 4.5,
+  "productionAt": "17:15",
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 6,
+    "span": 42,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:30",
+    "rise": "17:15",
+    "moved": 34,
+    "span": 405,
+    "oot": 9,
+    "prod": "17:15",
+    "supp": "15:15",
+    "items": 38,
+    "busy": 290,
+    "began": "11:05",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|N J JAMADAR J": {
+  "days": 2,
+  "start": "13:43",
+  "rises": "15:04",
+  "latestRise": "17:24",
+  "itemsPerHour": 9.0,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 3.5,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 4,
+    "span": 42,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:45",
+    "rise": "12:45",
+    "moved": 18,
+    "span": 120,
+    "oot": 7,
+    "prod": null,
+    "supp": null,
+    "items": 24,
+    "busy": 80,
+    "began": "11:25",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|N R BORKAR J": {
+  "days": 2,
+  "start": "13:46",
+  "rises": "16:48",
+  "latestRise": "16:55",
+  "itemsPerHour": 2.1,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 5.5,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:50",
+    "rise": "16:55",
+    "moved": 13,
+    "span": 365,
+    "oot": 11,
+    "prod": null,
+    "supp": "10:50",
+    "items": 55,
+    "busy": 230,
+    "began": "11:20",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|PRAFULLA S KHUBALKAR J": {
+  "days": 1,
+  "start": "10:12",
+  "rises": "17:00",
+  "latestRise": "17:00",
+  "itemsPerHour": 0.3,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 7,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "17:00",
+    "moved": 2,
+    "span": 408,
+    "oot": 7,
+    "prod": null,
+    "supp": "11:35",
+    "items": 24,
+    "busy": 260,
+    "began": "11:15",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|R I CHAGLA MS AARTI A SATHE JJ": {
+  "days": 1,
+  "start": "10:12",
+  "rises": "15:55",
+  "latestRise": "15:55",
+  "itemsPerHour": 1.9,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 2,
+  "productionAt": "15:00",
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "15:55",
+    "moved": 11,
+    "span": 343,
+    "oot": 2,
+    "prod": "15:00",
+    "supp": "10:12",
+    "items": 22,
+    "busy": 155,
+    "began": "11:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|R I CHAGLA SOMASEKHAR SUNDARESAN JJ": {
+  "days": 1,
+  "start": "16:42",
+  "rises": "17:24",
+  "latestRise": "17:24",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 2,
+    "span": 42,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   }
+  }
+ },
+ "bhc-B|RAJESH S PATIL J": {
+  "days": 2,
+  "start": "13:31",
+  "rises": "15:07",
+  "latestRise": "17:24",
+  "itemsPerHour": 20.9,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 8,
+    "span": 42,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:21",
+    "rise": "12:50",
+    "moved": 52,
+    "span": 149,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 49,
+    "busy": 130,
+    "began": "10:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|S M MODAK J": {
+  "days": 2,
+  "start": "13:27",
+  "rises": "16:38",
+  "latestRise": "16:42",
+  "itemsPerHour": 0.8,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0.5,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "16:35",
+    "moved": 5,
+    "span": 383,
+    "oot": 1,
+    "prod": null,
+    "supp": "10:12",
+    "items": 25,
+    "busy": 225,
+    "began": "11:50",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|SANDEEP V MARNE J": {
+  "days": 2,
+  "start": "13:27",
+  "rises": "16:51",
+  "latestRise": "18:12",
+  "itemsPerHour": 5.3,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": "14:55",
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "18:12",
+    "moved": 14,
+    "span": 90,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 5,
+    "busy": 48,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "15:30",
+    "moved": 7,
+    "span": 318,
+    "oot": 0,
+    "prod": "14:55",
+    "supp": "10:12",
+    "items": 20,
+    "busy": 185,
+    "began": "11:30",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|SARANG VIJAYKUMAR KOTWAL RANJITSINHA RAJA BHONSALE JJ": {
+  "days": 2,
+  "start": "13:33",
+  "rises": "15:58",
+  "latestRise": "16:42",
+  "itemsPerHour": 0.4,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0.5,
+  "productionAt": "13:50",
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:25",
+    "rise": "15:15",
+    "moved": 2,
+    "span": 290,
+    "oot": 1,
+    "prod": "13:50",
+    "supp": "10:25",
+    "items": 4,
+    "busy": 120,
+    "began": "11:55",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|SHIVKUMAR DIGE J": {
+  "days": 2,
+  "start": "13:38",
+  "rises": "17:29",
+  "latestRise": "17:35",
+  "itemsPerHour": 11.6,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 3.5,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 0,
+    "span": 42,
+    "oot": 1,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "17:35",
+    "moved": 81,
+    "span": 420,
+    "oot": 6,
+    "prod": null,
+    "supp": "10:35",
+    "items": 69,
+    "busy": 185,
+    "began": "11:20",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|SHREERAM VINAYAK SHIRSAT J": {
+  "days": 2,
+  "start": "15:51",
+  "rises": "17:11",
+  "latestRise": "17:40",
+  "itemsPerHour": 6.4,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "15:00",
+    "rise": "17:40",
+    "moved": 17,
+    "span": 160,
+    "oot": 0,
+    "prod": null,
+    "supp": "15:00",
+    "items": 17,
+    "busy": 150,
+    "began": "15:10",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|SHRI A H LADDHAD PROTHONOTARY SENIOR MASTER": {
+  "days": 1,
+  "start": "11:30",
+  "rises": "12:20",
+  "latestRise": "12:20",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 1,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "11:30",
+    "rise": "12:20",
+    "moved": 21,
+    "span": 50,
+    "oot": 1,
+    "prod": null,
+    "supp": null,
+    "items": 19,
+    "busy": 30,
+    "began": "11:50",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|SHRI D D SURYAVANSHI OFFICER ON SPECIAL DUTY WITH TESTAMENTARY DEPARTMENT": {
+  "days": 2,
+  "start": "14:06",
+  "rises": "16:31",
+  "latestRise": "16:42",
+  "itemsPerHour": 20.7,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "11:30",
+    "rise": "16:20",
+    "moved": 100,
+    "span": 290,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 42,
+    "busy": 220,
+    "began": "11:35",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|SHYAM C CHANDAK J": {
+  "days": 2,
+  "start": "13:27",
+  "rises": "17:08",
+  "latestRise": "17:35",
+  "itemsPerHour": 0.5,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "17:35",
+    "moved": 4,
+    "span": 443,
+    "oot": 0,
+    "prod": null,
+    "supp": "11:20",
+    "items": 52,
+    "busy": 330,
+    "began": "11:20",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|SOMASEKHAR SUNDARESAN J": {
+  "days": 2,
+  "start": "13:56",
+  "rises": "16:16",
+  "latestRise": "16:42",
+  "itemsPerHour": 17.4,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 1,
+  "productionAt": "15:10",
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "11:10",
+    "rise": "15:50",
+    "moved": 81,
+    "span": 280,
+    "oot": 2,
+    "prod": "15:10",
+    "supp": "11:30",
+    "items": 67,
+    "busy": 195,
+    "began": "11:15",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|THE CHIEF ADVAIT M SETHNA JJ": {
+  "days": 2,
+  "start": "13:48",
+  "rises": "16:51",
+  "latestRise": "17:00",
+  "itemsPerHour": 3.8,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 2,
+  "productionAt": "15:15",
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:55",
+    "rise": "17:00",
+    "moved": 23,
+    "span": 365,
+    "oot": 4,
+    "prod": "15:15",
+    "supp": "10:55",
+    "items": 43,
+    "busy": 250,
+    "began": "11:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-B|THE CHIEF J": {
+  "days": 1,
+  "start": "17:24",
+  "rises": "17:24",
+  "latestRise": "17:24",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "17:24",
+    "rise": "17:24",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   }
+  }
+ },
+ "bhc-G|AMIT S JAMSANDEKAR J": {
+  "days": 2,
+  "start": "14:01",
+  "rises": "15:01",
+  "latestRise": "16:42",
+  "itemsPerHour": 13.0,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "11:20",
+    "rise": "13:20",
+    "moved": 26,
+    "span": 120,
+    "oot": 0,
+    "prod": null,
+    "supp": "11:20",
+    "items": 29,
+    "busy": 115,
+    "began": "11:25",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-G|ASHWIN D BHOBE J": {
+  "days": 2,
+  "start": "13:38",
+  "rises": "16:33",
+  "latestRise": "16:42",
+  "itemsPerHour": 3.4,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 2,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "16:25",
+    "moved": 20,
+    "span": 350,
+    "oot": 4,
+    "prod": null,
+    "supp": "10:35",
+    "items": 39,
+    "busy": 265,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-G|S G CHAPALGAONKAR AND AMIT S JAMSANDEKAR JJ": {
+  "days": 1,
+  "start": "15:00",
+  "rises": "15:40",
+  "latestRise": "15:40",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "15:00",
+    "rise": "15:40",
+    "moved": 14,
+    "span": 40,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 13,
+    "busy": 35,
+    "began": "15:05",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-G|S G CHAPALGAONKAR J": {
+  "days": 1,
+  "start": "10:35",
+  "rises": "14:30",
+  "latestRise": "14:30",
+  "itemsPerHour": 12.0,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 2,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "14:30",
+    "moved": 47,
+    "span": 235,
+    "oot": 2,
+    "prod": null,
+    "supp": "10:35",
+    "items": 58,
+    "busy": 140,
+    "began": "10:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-G|VALMIKI MENEZES J": {
+  "days": 2,
+  "start": "14:06",
+  "rises": "16:18",
+  "latestRise": "16:42",
+  "itemsPerHour": 10.9,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 1,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "11:30",
+    "rise": "15:55",
+    "moved": 48,
+    "span": 265,
+    "oot": 2,
+    "prod": null,
+    "supp": "11:30",
+    "items": 45,
+    "busy": 155,
+    "began": "11:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-K|NEERAJ P DHOTE J": {
+  "days": 2,
+  "start": "13:38",
+  "rises": "18:23",
+  "latestRise": "20:01",
+  "itemsPerHour": 10.8,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 3,
+  "productionAt": "14:15",
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "20:01",
+    "moved": 16,
+    "span": 199,
+    "oot": 2,
+    "prod": null,
+    "supp": null,
+    "items": 3,
+    "busy": 157,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "16:45",
+    "moved": 103,
+    "span": 370,
+    "oot": 4,
+    "prod": "14:15",
+    "supp": "10:35",
+    "items": 110,
+    "busy": 305,
+    "began": "11:00",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-K|SHAILESH P BRAHME J": {
+  "days": 2,
+  "start": "13:36",
+  "rises": "16:54",
+  "latestRise": "17:24",
+  "itemsPerHour": 3.9,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 1,
+  "productionAt": "15:25",
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 1,
+    "span": 42,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:30",
+    "rise": "16:25",
+    "moved": 23,
+    "span": 355,
+    "oot": 2,
+    "prod": "15:25",
+    "supp": "10:30",
+    "items": 35,
+    "busy": 220,
+    "began": "11:10",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-K|SHARMILA U DESHMUKH ABHAY J MANTRI JJ": {
+  "days": 2,
+  "start": "13:31",
+  "rises": "16:43",
+  "latestRise": "16:45",
+  "itemsPerHour": 11.9,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 3,
+  "productionAt": "14:25",
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:21",
+    "rise": "16:45",
+    "moved": 76,
+    "span": 384,
+    "oot": 6,
+    "prod": "14:25",
+    "supp": "10:21",
+    "items": 99,
+    "busy": 310,
+    "began": "10:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-N|ANIL L PANSARE J": {
+  "days": 1,
+  "start": "15:20",
+  "rises": "15:20",
+  "latestRise": "15:20",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "15:20",
+    "rise": "15:20",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "10:12",
+    "full": false
+   }
+  }
+ },
+ "bhc-N|ANIL L PANSARE NANDESH SHANKARRAO DESHPANDE JJ": {
+  "days": 2,
+  "start": "10:16",
+  "rises": "12:27",
+  "latestRise": "13:15",
+  "itemsPerHour": 6.8,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 4.5,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "13:15",
+    "moved": 0,
+    "span": 183,
+    "oot": 0,
+    "prod": null,
+    "supp": "10:35",
+    "items": 39,
+    "busy": 160,
+    "began": "10:35",
+    "seen": "10:12",
+    "full": true
+   },
+   "2026-12-19": {
+    "first": "10:20",
+    "rise": "11:40",
+    "moved": 9,
+    "span": 80,
+    "oot": 9,
+    "prod": null,
+    "supp": null,
+    "items": 31,
+    "busy": 65,
+    "began": "10:35",
+    "seen": "10:05",
+    "full": true
+   }
+  }
+ },
+ "bhc-N|ANIL L PANSARE NIVEDITA PRAKASH MEHTA JJ": {
+  "days": 1,
+  "start": "14:50",
+  "rises": "14:50",
+  "latestRise": "14:50",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "14:50",
+    "rise": "14:50",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "10:12",
+    "full": false
+   }
+  }
+ },
+ "bhc-N|ANIL S KILOR RAJNISH R VYAS JJ": {
+  "days": 3,
+  "start": "10:12",
+  "rises": "12:30",
+  "latestRise": "16:42",
+  "itemsPerHour": 7.0,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 4.3,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "12:30",
+    "moved": 14,
+    "span": 138,
+    "oot": 9,
+    "prod": null,
+    "supp": null,
+    "items": 39,
+    "busy": 75,
+    "began": "11:15",
+    "seen": "10:12",
+    "full": true
+   },
+   "2026-12-19": {
+    "first": "10:05",
+    "rise": "11:05",
+    "moved": 8,
+    "span": 60,
+    "oot": 4,
+    "prod": null,
+    "supp": null,
+    "items": 24,
+    "busy": 30,
+    "began": "10:35",
+    "seen": "10:05",
+    "full": true
+   }
+  }
+ },
+ "bhc-N|M M NERLIKAR J": {
+  "days": 2,
+  "start": "13:27",
+  "rises": "14:38",
+  "latestRise": "16:42",
+  "itemsPerHour": 13.8,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 2,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "12:35",
+    "moved": 33,
+    "span": 143,
+    "oot": 4,
+    "prod": null,
+    "supp": "11:15",
+    "items": 31,
+    "busy": 120,
+    "began": "10:35",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "bhc-N|M W CHANDWANI J": {
+  "days": 3,
+  "start": "10:12",
+  "rises": "16:42",
+  "latestRise": "18:35",
+  "itemsPerHour": 17.3,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 4,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "18:35",
+    "moved": 16,
+    "span": 503,
+    "oot": 12,
+    "prod": null,
+    "supp": "12:05",
+    "items": 84,
+    "busy": 245,
+    "began": "10:50",
+    "seen": "10:12",
+    "full": true
+   },
+   "2026-12-19": {
+    "first": "10:10",
+    "rise": "11:40",
+    "moved": 49,
+    "span": 90,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 48,
+    "busy": 60,
+    "began": "10:40",
+    "seen": "10:05",
+    "full": true
+   }
+  }
+ },
+ "bhc-N|MEHROZ K PATHAN J": {
+  "days": 3,
+  "start": "10:21",
+  "rises": "16:20",
+  "latestRise": "16:42",
+  "itemsPerHour": 6.9,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 2.3,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:21",
+    "rise": "16:20",
+    "moved": 35,
+    "span": 359,
+    "oot": 5,
+    "prod": null,
+    "supp": null,
+    "items": 36,
+    "busy": 255,
+    "began": "10:40",
+    "seen": "10:12",
+    "full": true
+   },
+   "2026-12-19": {
+    "first": "10:20",
+    "rise": "12:45",
+    "moved": 19,
+    "span": 145,
+    "oot": 2,
+    "prod": null,
+    "supp": null,
+    "items": 27,
+    "busy": 130,
+    "began": "10:35",
+    "seen": "10:05",
+    "full": true
+   }
+  }
+ },
+ "bhc-N|NIVEDITA PRAKASH MEHTA J": {
+  "days": 3,
+  "start": "10:21",
+  "rises": "16:05",
+  "latestRise": "16:42",
+  "itemsPerHour": 10.4,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0.3,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:21",
+    "rise": "16:05",
+    "moved": 59,
+    "span": 344,
+    "oot": 0,
+    "prod": null,
+    "supp": "15:55",
+    "items": 52,
+    "busy": 220,
+    "began": "10:40",
+    "seen": "10:12",
+    "full": true
+   },
+   "2026-12-19": {
+    "first": "10:20",
+    "rise": "13:05",
+    "moved": 29,
+    "span": 165,
+    "oot": 1,
+    "prod": null,
+    "supp": "12:55",
+    "items": 34,
+    "busy": 140,
+    "began": "10:45",
+    "seen": "10:05",
+    "full": true
+   }
+  }
+ },
+ "bhc-N|PRAVIN S PATIL J": {
+  "days": 3,
+  "start": "10:12",
+  "rises": "16:35",
+  "latestRise": "16:42",
+  "itemsPerHour": 6.3,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 2.7,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "16:05",
+    "moved": 50,
+    "span": 353,
+    "oot": 4,
+    "prod": null,
+    "supp": null,
+    "items": 54,
+    "busy": 135,
+    "began": "12:40",
+    "seen": "10:12",
+    "full": true
+   },
+   "2026-12-19": {
+    "first": "10:05",
+    "rise": "16:35",
+    "moved": 27,
+    "span": 390,
+    "oot": 4,
+    "prod": null,
+    "supp": "14:20",
+    "items": 38,
+    "busy": 285,
+    "began": "10:35",
+    "seen": "10:05",
+    "full": true
+   }
+  }
+ },
+ "bhc-N|ROHIT WASUDEO JOSHI J": {
+  "days": 3,
+  "start": "10:35",
+  "rises": "16:50",
+  "latestRise": "17:24",
+  "itemsPerHour": 8.2,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 2,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "17:24",
+    "moved": 12,
+    "span": 42,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "16:30",
+    "moved": 64,
+    "span": 355,
+    "oot": 3,
+    "prod": null,
+    "supp": null,
+    "items": 60,
+    "busy": 265,
+    "began": "11:00",
+    "seen": "10:12",
+    "full": true
+   },
+   "2026-12-19": {
+    "first": "10:30",
+    "rise": "16:50",
+    "moved": 35,
+    "span": 380,
+    "oot": 3,
+    "prod": null,
+    "supp": null,
+    "items": 28,
+    "busy": 165,
+    "began": "10:35",
+    "seen": "10:05",
+    "full": true
+   }
+  }
+ },
+ "bhc-N|URMILA JOSHI PHALKE RAJ D WAKODE JJ": {
+  "days": 3,
+  "start": "10:35",
+  "rises": "16:20",
+  "latestRise": "16:42",
+  "itemsPerHour": 6.3,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 12.3,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "16:20",
+    "moved": 19,
+    "span": 345,
+    "oot": 24,
+    "prod": null,
+    "supp": null,
+    "items": 76,
+    "busy": 270,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   },
+   "2026-12-19": {
+    "first": "10:25",
+    "rise": "13:00",
+    "moved": 24,
+    "span": 155,
+    "oot": 13,
+    "prod": null,
+    "supp": null,
+    "items": 42,
+    "busy": 135,
+    "began": "10:45",
+    "seen": "10:05",
+    "full": true
+   }
+  }
+ },
+ "bhc-N|YANSHIVRAJ GOPICHAND KHOBRAGADE J": {
+  "days": 3,
+  "start": "10:30",
+  "rises": "12:30",
+  "latestRise": "16:42",
+  "itemsPerHour": 11.5,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": 0.3,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "moved": 0,
+    "span": 1,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:30",
+    "rise": "12:30",
+    "moved": 23,
+    "span": 120,
+    "oot": 0,
+    "prod": null,
+    "supp": null,
+    "items": 21,
+    "busy": 115,
+    "began": "10:35",
+    "seen": "10:12",
+    "full": true
+   },
+   "2026-12-19": {
+    "first": "10:15",
+    "rise": "12:15",
+    "moved": 23,
+    "span": 120,
+    "oot": 1,
+    "prod": null,
+    "supp": null,
+    "items": 23,
+    "busy": 95,
+    "began": "10:40",
+    "seen": "10:05",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE DR JUSTICE SWARANA KANTA SHARMA": {
+  "days": 1,
+  "start": "11:10",
+  "rises": "12:10",
+  "latestRise": "12:10",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "11:10",
+    "rise": "12:10",
+    "items": 30,
+    "busy": 55,
+    "began": "11:15",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE AJAY DIGPAUL": {
+  "days": 2,
+  "start": "13:41",
+  "rises": "16:46",
+  "latestRise": "16:50",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:40",
+    "rise": "16:50",
+    "items": 22,
+    "busy": 205,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE AMIT MAHAJAN": {
+  "days": 1,
+  "start": "11:45",
+  "rises": "16:30",
+  "latestRise": "16:30",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "11:45",
+    "rise": "16:30",
+    "items": 62,
+    "busy": 225,
+    "began": "11:50",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE AMIT SHARMA": {
+  "days": 2,
+  "start": "13:33",
+  "rises": "14:51",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:25",
+    "rise": "13:00",
+    "items": 46,
+    "busy": 115,
+    "began": "11:05",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE ANISH DAYAL": {
+  "days": 2,
+  "start": "13:41",
+  "rises": "16:58",
+  "latestRise": "17:15",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:40",
+    "rise": "17:15",
+    "items": 62,
+    "busy": 305,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE ANUP JAIRAM BHAMBHANI": {
+  "days": 1,
+  "start": "10:40",
+  "rises": "11:10",
+  "latestRise": "11:10",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:40",
+    "rise": "11:10",
+    "items": 13,
+    "busy": 20,
+    "began": "10:50",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE AVNEESH JHINGAN HON BLE MS JUSTICE SHAIL JAIN": {
+  "days": 1,
+  "start": "10:25",
+  "rises": "13:10",
+  "latestRise": "13:10",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:25",
+    "rise": "13:10",
+    "items": 36,
+    "busy": 155,
+    "began": "10:35",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE C HARI SHANKAR HON BLE MS JUSTICE NIVEDITA ANIL SHARMA": {
+  "days": 2,
+  "start": "10:23",
+  "rises": "14:17",
+  "latestRise": "16:40",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:12",
+    "rise": "16:40",
+    "items": 43,
+    "busy": 220,
+    "began": "10:35",
+    "seen": "10:12",
+    "full": true
+   },
+   "2026-12-19": {
+    "first": "10:35",
+    "rise": "11:55",
+    "items": 7,
+    "busy": 75,
+    "began": "10:40",
+    "seen": "10:05",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE DINESH MEHTA HON BLE DR JUSTICE ADITI CHOUDHARY": {
+  "days": 1,
+  "start": "11:00",
+  "rises": "11:10",
+  "latestRise": "11:10",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "11:00",
+    "rise": "11:10",
+    "items": 8,
+    "busy": 5,
+    "began": "11:05",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE GIRISH KATHPALIA": {
+  "days": 2,
+  "start": "13:38",
+  "rises": "16:38",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "16:35",
+    "items": 55,
+    "busy": 260,
+    "began": "11:10",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE HARISH VAIDYANATHAN SHANKAR": {
+  "days": 2,
+  "start": "13:41",
+  "rises": "16:48",
+  "latestRise": "16:55",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:40",
+    "rise": "16:55",
+    "items": 45,
+    "busy": 290,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE JASMEET SINGH": {
+  "days": 1,
+  "start": "10:40",
+  "rises": "16:25",
+  "latestRise": "16:25",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:40",
+    "rise": "16:25",
+    "items": 76,
+    "busy": 265,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE MANOJ JAIN": {
+  "days": 1,
+  "start": "10:40",
+  "rises": "11:20",
+  "latestRise": "11:20",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:40",
+    "rise": "11:20",
+    "items": 7,
+    "busy": 30,
+    "began": "10:50",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE MANOJ KUMAR OHRI": {
+  "days": 1,
+  "start": "10:35",
+  "rises": "13:00",
+  "latestRise": "13:00",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "13:00",
+    "items": 39,
+    "busy": 140,
+    "began": "10:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE NAVIN CHAWLA HON BLE MR JUSTICE ARUN BHARDWAJ": {
+  "days": 1,
+  "start": "10:55",
+  "rises": "12:45",
+  "latestRise": "12:45",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:55",
+    "rise": "12:45",
+    "items": 17,
+    "busy": 105,
+    "began": "11:00",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE NITIN WASUDEO SAMBRE HON BLE MR JUSTICE SANJAY SHARMA": {
+  "days": 1,
+  "start": "10:55",
+  "rises": "16:20",
+  "latestRise": "16:20",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:55",
+    "rise": "16:20",
+    "items": 22,
+    "busy": 180,
+    "began": "11:10",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE OM PRAKASH SHUKLA": {
+  "days": 1,
+  "start": "10:35",
+  "rises": "14:55",
+  "latestRise": "14:55",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "14:55",
+    "items": 57,
+    "busy": 175,
+    "began": "10:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE PRATEEK JALAN HON BLE MR JUSTICE BHARAT PARASHAR": {
+  "days": 1,
+  "start": "10:35",
+  "rises": "17:05",
+  "latestRise": "17:05",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "17:05",
+    "items": 33,
+    "busy": 295,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE PURUSHAINDRA KUMAR KAURAV": {
+  "days": 1,
+  "start": "10:30",
+  "rises": "12:20",
+  "latestRise": "12:20",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:30",
+    "rise": "12:20",
+    "items": 32,
+    "busy": 100,
+    "began": "10:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE RAJNEESH KUMAR GUPTA": {
+  "days": 1,
+  "start": "10:30",
+  "rises": "11:20",
+  "latestRise": "11:20",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:30",
+    "rise": "11:20",
+    "items": 19,
+    "busy": 25,
+    "began": "10:55",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE RAVINDER DUDEJA": {
+  "days": 1,
+  "start": "16:42",
+  "rises": "16:42",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE SACHIN DATTA": {
+  "days": 2,
+  "start": "13:43",
+  "rises": "15:46",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:45",
+    "rise": "14:50",
+    "items": 40,
+    "busy": 160,
+    "began": "10:50",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE SANJEEV NARULA": {
+  "days": 2,
+  "start": "13:41",
+  "rises": "16:48",
+  "latestRise": "16:55",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:40",
+    "rise": "16:55",
+    "items": 69,
+    "busy": 295,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE SAURABH BANERJEE": {
+  "days": 2,
+  "start": "13:41",
+  "rises": "16:41",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:40",
+    "rise": "16:40",
+    "items": 53,
+    "busy": 250,
+    "began": "10:50",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE SUBRAMONIUM PRASAD HON BLE MS JUSTICE RENU BHATNAGAR": {
+  "days": 1,
+  "start": "10:50",
+  "rises": "15:35",
+  "latestRise": "15:35",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:50",
+    "rise": "15:35",
+    "items": 14,
+    "busy": 90,
+    "began": "11:05",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE TEJAS KARIA": {
+  "days": 1,
+  "start": "10:50",
+  "rises": "16:35",
+  "latestRise": "16:35",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:50",
+    "rise": "16:35",
+    "items": 34,
+    "busy": 180,
+    "began": "10:55",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE TUSHAR RAO GEDELA": {
+  "days": 1,
+  "start": "10:35",
+  "rises": "16:40",
+  "latestRise": "16:40",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "16:40",
+    "items": 46,
+    "busy": 290,
+    "began": "10:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE VIKAS MAHAJAN": {
+  "days": 3,
+  "start": "11:05",
+  "rises": "16:40",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:25",
+    "rise": "16:40",
+    "items": 51,
+    "busy": 245,
+    "began": "10:50",
+    "seen": "10:12",
+    "full": true
+   },
+   "2026-12-19": {
+    "first": "11:05",
+    "rise": "12:05",
+    "items": 3,
+    "busy": 55,
+    "began": "11:10",
+    "seen": "10:05",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE VIMAL KUMAR YADAV": {
+  "days": 1,
+  "start": "11:25",
+  "rises": "16:05",
+  "latestRise": "16:05",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "11:25",
+    "rise": "16:05",
+    "items": 21,
+    "busy": 185,
+    "began": "11:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE VINOD KUMAR": {
+  "days": 1,
+  "start": "10:50",
+  "rises": "17:00",
+  "latestRise": "17:00",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:50",
+    "rise": "17:00",
+    "items": 37,
+    "busy": 270,
+    "began": "10:55",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MR JUSTICE VIVEK CHAUDHARY HON BLE MS JUSTICE NISHA SAHAY SAXENA": {
+  "days": 1,
+  "start": "10:45",
+  "rises": "11:35",
+  "latestRise": "11:35",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:45",
+    "rise": "11:35",
+    "items": 6,
+    "busy": 40,
+    "began": "10:55",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MS JUSTICE JYOTI SINGH HON BLE MR JUSTICE GURVINDER PAL SINGH": {
+  "days": 2,
+  "start": "13:38",
+  "rises": "16:46",
+  "latestRise": "16:50",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:35",
+    "rise": "16:50",
+    "items": 49,
+    "busy": 300,
+    "began": "10:40",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MS JUSTICE MADHU JAIN": {
+  "days": 1,
+  "start": "10:40",
+  "rises": "12:50",
+  "latestRise": "12:50",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:40",
+    "rise": "12:50",
+    "items": 38,
+    "busy": 125,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MS JUSTICE MINI PUSHKARNA": {
+  "days": 2,
+  "start": "13:41",
+  "rises": "17:51",
+  "latestRise": "18:12",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "18:12",
+    "items": 1,
+    "busy": 48,
+    "began": "17:24",
+    "seen": "16:42",
+    "full": false
+   },
+   "2026-12-18": {
+    "first": "10:40",
+    "rise": "17:30",
+    "items": 36,
+    "busy": 330,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|HON BLE MS JUSTICE PRATHIBA M SINGH HON BLE MR JUSTICE AMIT SHARMA": {
+  "days": 1,
+  "start": "16:42",
+  "rises": "16:42",
+  "latestRise": "16:42",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-17": {
+    "first": "16:42",
+    "rise": "16:42",
+    "items": 0,
+    "busy": 0,
+    "began": null,
+    "seen": "16:42",
+    "full": false
+   }
+  }
+ },
+ "dhc|HON BLE MS JUSTICE PRATHIBA M SINGH HON BLE MR JUSTICE DINESH BHATT": {
+  "days": 2,
+  "start": "10:55",
+  "rises": "13:55",
+  "latestRise": "14:55",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "10:40",
+    "rise": "14:55",
+    "items": 35,
+    "busy": 175,
+    "began": "10:45",
+    "seen": "10:12",
+    "full": true
+   },
+   "2026-12-19": {
+    "first": "11:10",
+    "rise": "12:55",
+    "items": 1,
+    "busy": 100,
+    "began": "11:15",
+    "seen": "10:05",
+    "full": false
+   }
+  }
+ },
+ "dhc|HON BLE MS JUSTICE PRATHIBA M SINGH HON BLE MS JUSTICE MANMEET PRITAM SINGH ARORA": {
+  "days": 1,
+  "start": "16:00",
+  "rises": "16:40",
+  "latestRise": "16:40",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "16:00",
+    "rise": "16:40",
+    "items": 4,
+    "busy": 15,
+    "began": "16:25",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ },
+ "dhc|JOINT REGISTRAR JUDICIAL SH KISHOR KUMAR DHJS": {
+  "days": 1,
+  "start": "11:25",
+  "rises": "12:50",
+  "latestRise": "12:50",
+  "itemsPerHour": null,
+  "keptBackTakenAt": null,
+  "outOfTurnPerDay": null,
+  "productionAt": null,
+  "byDay": {
+   "2026-12-18": {
+    "first": "11:25",
+    "rise": "12:50",
+    "items": 24,
+    "busy": 75,
+    "began": "11:35",
+    "seen": "10:12",
+    "full": true
+   }
+  }
+ }
+}
