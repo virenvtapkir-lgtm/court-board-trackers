@@ -15,6 +15,8 @@ Layers, each overriding the one before:
   4. cause lists: judges' lists published for a day mean the court sits (or, in vacation, a vacation court sits);
      no judges' list by 10:30 AM on a working day means it does not
   5. today's display board: a moving board means the court is sitting
+Each court also gets its usual sitting hours (calendar.json "hours") and, for Bombay HC benches, the time printed on
+each court room's cause lists for today and the next sitting day ("rooms": {date: {room: {coram, lists}}}).
 Trackers, the app and the alert sender read sitting.json from the live branch.
 Run from the live checkout (same folder as data/); keeps what it has read in sitting/ so each notice is read once.
 Standard library only; reads PDFs with pdftotext when it is installed.
@@ -397,8 +399,54 @@ def read_notices(seen, today):
 
 
 # ---------------------------------------------------------------- layer 4: cause lists
-def bhc_lists(bench, days):
-    """{date: 'judges' | 'officer' | 'none'} for one BHC bench"""
+def room_times(op, page):
+    """Court room -> coram and the time on each of its cause lists, from page 1 of each judges' list PDF
+    ("COURT NO. 46 ... AT 11:00 AM"). {room: {'coram': ..., 'lists': {'Daily Main': '11:00', 'Production': '15:00'}}}"""
+    import urllib.request
+    rooms, n = {}, 0
+    for row in re.findall(r'(?s)<tr.*?</tr>', page):
+        tds = re.findall(r'(?s)<td[^>]*>(.*?)</td>', row)
+        if not tds or not re.search(r"(?i)HON'BLE|JUSTICE", tds[0]):
+            continue
+        coram = re.sub(r"(?i)HON'BLE\s+(?:SHRI\.?|SMT\.?|MRS?\.?|MS\.?|DR\.?|THE)?\s*", '', collect.clean(tds[0].replace('<br>', ' & ')))
+        cols = ['Daily', 'Weekly', 'Production', 'Chamber']
+        for ci, td in enumerate(tds[1:5]):
+            for href, label in re.findall(r'(?s)<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', td):
+                label = collect.clean(label) or cols[ci]
+                if cols[ci] not in label:
+                    label = cols[ci] + ' ' + label
+                if n >= 160 or 'Weekly' in label:
+                    continue
+                n += 1
+                try:
+                    with op.open(urllib.request.Request(html.unescape(href), headers={'User-Agent': collect.UA}), timeout=60) as r:
+                        data = r.read()
+                except Exception as e:  # noqa: BLE001
+                    log('list pdf', label, e)
+                    continue
+                txt = first_page(data)
+                cr = re.search(r'(?i)COURT\s*(?:ROOM\s*)?NO\.?\s*:?\s*([0-9]{1,3}[A-Z]?|[A-Z]{1,2})\b', txt)
+                at = re.search(r'(?i)\bAT\s+(\d{1,2})[.:](\d{2})\s*([AP])\.?\s*M', txt)
+                if not cr or not at:
+                    continue
+                h = int(at.group(1)) % 12 + (12 if at.group(3).upper() == 'P' else 0)
+                room = rooms.setdefault(cr.group(1).upper(), {'coram': coram, 'lists': {}})
+                room['lists'][label] = f'{h:02d}:{at.group(2)}'
+    return rooms
+
+
+def first_page(data):
+    if not shutil.which('pdftotext') or not data or data[:5] != b'%PDF-':
+        return ''
+    try:
+        r = subprocess.run(['pdftotext', '-l', '1', '-layout', '-', '-'], input=data, capture_output=True, timeout=60)
+        return '\n'.join(r.stdout.decode('utf-8', 'replace').splitlines()[:40])
+    except Exception:  # noqa: BLE001
+        return ''
+
+
+def bhc_lists(bench, days, room_days=()):
+    """{date: 'judges' | 'officer' | 'none'} for one BHC bench, and for room_days the court room list times"""
     import urllib.error, urllib.parse, urllib.request
     sw = collect.opener(follow=False)
     try:
@@ -415,7 +463,7 @@ def bhc_lists(bench, days):
         n, v, t = (re.search(rf'{a}="([^"]*)"', inp) for a in ('name', 'value', 'type'))
         if n and not (t and t.group(1).lower() in ('radio', 'checkbox') and 'checked' not in inp):
             fd[n.group(1)] = html.unescape(v.group(1)) if v else ''
-    out = {}
+    out, rooms = {}, {}
     for d in days:
         fd['m_causedt'] = d.strftime('%d-%m-%Y')
         for a in range(3):
@@ -431,11 +479,13 @@ def bhc_lists(bench, days):
                     raise RuntimeError(f'site showed {shown.group(1)}, not {BENCHES[bench]}')
                 out[iso(d)] = ('judges' if re.search(r"HON'BLE|JUSTICE", t, re.I) else
                                'officer' if re.search(r"(?i)officer'?s causelist", t) else 'none')
+                if d in room_days and out[iso(d)] == 'judges':
+                    rooms[iso(d)] = room_times(op, str(js.get('page') or ''))
                 break
             except Exception as e:  # noqa: BLE001
                 log('bhc list', bench, iso(d), 'try', a + 1, e)
                 time.sleep(3)
-    return out
+    return out, rooms
 
 
 def dhc_lists():
@@ -560,11 +610,29 @@ def main():
         if now.hour >= 19:
             check = [d for d in check if d > today]
         fresh = {}
+        rooms = load(f'{STATE}/rooms.json', {})
+        hm_now = now.strftime('%H:%M')
         for b in BENCHES:
+            key = f'bhc-{b}'
+            have = rooms.get(key, {})
+            # court room list times: today's once lists are out (again after 1 PM for production lists),
+            # the next day's from 5 PM
+            want = set()
+            for d in check:
+                got = have.get(iso(d), {}).get('at')
+                if d == today and (not got or (got < '13:00' <= hm_now)):
+                    want.add(d)
+                elif d > today and hm_now >= '17:00' and not got:
+                    want.add(d)
+                    break
             try:
-                fresh[f'bhc-{b}'] = bhc_lists(b, check)
+                fresh[key], rt = bhc_lists(b, check, want)
+                for d, r in rt.items():
+                    rooms.setdefault(key, {})[d] = {'at': hm_now, 'rooms': r}
             except Exception as e:  # noqa: BLE001
                 log('bhc lists', b, 'failed', e)
+        rooms = {k: {d: v for d, v in per.items() if d >= iso(today)} for k, per in rooms.items()}
+        save(f'{STATE}/rooms.json', rooms)
         try:
             have = dhc_lists()
             fresh['dhc'] = {iso(d): ('judges' if iso(d) in have else 'none') for d in check}
@@ -598,10 +666,16 @@ def main():
                 out[key][iso(today)] = ['open', 'Display board is moving' + (f' (expected: {why})' if why else ''), 'board']
 
     res = {'updated': now.strftime('%Y-%m-%d %H:%M'), 'today': iso(today), 'courts': {}}
+    hours = load(os.path.join(HERE, 'calendar.json'), {}).get('hours', {})
+    rooms = load(f'{STATE}/rooms.json', {})
     for key, name in COURTS.items():
         dd = out[key]
         nxt = next((d for d in sorted(dd) if d > iso(today) and dd[d][0] == 'open'), None)
-        res['courts'][key] = {'name': name, 'today': dd[iso(today)], 'next': nxt, 'days': dd}
+        res['courts'][key] = {'name': name, 'today': dd[iso(today)], 'next': nxt, 'days': dd,
+                              'hours': hours.get(key) or hours.get(key.split('-')[0] + '-other') or hours.get(key.split('-')[0])}
+        r = {d: v['rooms'] for d, v in rooms.get(key, {}).items() if d in (iso(today), nxt)}
+        if r:
+            res['courts'][key]['rooms'] = r
     res['notices'] = sorted(({k: v[k] for k in ('court', 'title', 'url', 'read', 'benches', 'dates', 'use', 'note')}
                              for v in seen.values()), key=lambda v: v['read'], reverse=True)[:40]
     res['sources'] = {'calendar': 'collector/calendar.json', 'read_live': {k: auto.get('read') for k in ('bhc', 'sc') if k in auto}}
