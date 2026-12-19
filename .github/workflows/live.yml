@@ -1,6 +1,7 @@
 name: Live board record
 # Every 5 minutes in court hours, read the public display boards and publish on the `live` branch:
 #   progress/bhc-<bench>.json  what each Bombay HC court room has shown today (trackers fill gaps from it)
+#   progress/khc-<bench>.json, progress/sc.json  the same for Karnataka HC (B/D/K) and the Supreme Court (app, alerts)
 #   stats/judges.json          per judge: usual start, rising time, pace, kept-back and production timing
 #   data/YYYY/MM/DD/*.jsonl    raw board changes, last 3 days only (archived privately each evening)
 #   alerts/state.json          which phone alerts went out today (hashes only); see collector/alerts.py
