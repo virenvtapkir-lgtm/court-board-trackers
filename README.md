@@ -13,11 +13,12 @@ The public install pages and guides moved to BoardWatch: https://board-watch.git
 
 ## Court sitting days (`sitting.json` on the `live` branch)
 
-`collector/sitting.py` runs in the live workflow and writes `sitting.json`: for each court (`bhc-B`, `bhc-N`, `bhc-A`, `bhc-K`, `bhc-G`, `dhc`, `sc`) and each of the next 30 days, `[status, why, source]`.
+`collector/sitting.py` runs in the live workflow and writes `sitting.json`: for each court (`bhc-B`, `bhc-N`, `bhc-A`, `bhc-K`, `bhc-G`, `dhc`, `sc`, `khc-B` Bengaluru, `khc-D` Dharwad, `khc-K` Kalaburagi) and each of the next 30 days, `[status, why, source]`.
 
 - status: `open` (regular sitting), `vacation` (only vacation benches sit), `special` (calendar says closed but judges' cause lists are out), `closed`
 - source: `calendar` (collector/calendar.json plus the BHC calendar PDF and SC Calendar page read live), `notice` (a court notice declaring a holiday or working day), `causelist`, `board`
 - `hours` (usual sitting hours: start, lunch, end; from `calendar.json` "hours") and, for Bombay HC benches, `rooms`: {date: {court room: {coram, lists: {"Daily Main": "11:00", ...}}}} read from page 1 of each judges' cause list for today and the next sitting day
+- Karnataka HC: calendar only (no notices read yet); cause lists are searched for a few court halls on days the calendar says are not sitting days, so a declared sitting Saturday shows as `special`
 - `today`, `next` (next regular sitting day) and `notices` (every holiday or working-day notice read, with the dates found, so they can be checked)
 
 Each year, add the new calendar to `collector/calendar.json` (BHC publishes in December, DHC in October, SC in September).

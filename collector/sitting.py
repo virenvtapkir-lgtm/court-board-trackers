@@ -30,8 +30,11 @@ import collect  # noqa: E402  (same fetch helpers and TLS settings as the board 
 IST = timezone(timedelta(hours=5, minutes=30))
 HERE = os.path.dirname(os.path.abspath(__file__))
 BHC, DHC, SC = collect.BHC, collect.DHC, 'https://www.sci.gov.in'
+KHC = 'https://judiciary.karnataka.gov.in/'
 BENCHES = collect.BENCHES
-COURTS = {**{f'bhc-{b}': f'Bombay HC, {n}' for b, n in BENCHES.items()}, 'dhc': 'Delhi HC', 'sc': 'Supreme Court'}
+KHC_BENCHES = {'B': 'Bengaluru', 'D': 'Dharwad', 'K': 'Kalaburagi'}
+COURTS = {**{f'bhc-{b}': f'Bombay HC, {n}' for b, n in BENCHES.items()}, 'dhc': 'Delhi HC', 'sc': 'Supreme Court',
+          **{f'khc-{b}': f'Karnataka HC, {n}' for b, n in KHC_BENCHES.items()}}
 AHEAD = 30
 MONTHS = {m: i + 1 for i, m in enumerate(['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august',
                                            'september', 'october', 'november', 'december'])}
@@ -75,7 +78,7 @@ def load_calendar(auto):
     with open(os.path.join(HERE, 'calendar.json')) as fh:
         cal = json.load(fh)
     c = {}
-    for court in ('bhc', 'dhc', 'sc'):
+    for court in ('bhc', 'dhc', 'sc', 'khc'):
         x = cal[court]
         c[court] = {'holidays': expand(x.get('holidays')), 'vacations': expand(x.get('vacations')),
                     'work': expand(x.get('working_saturdays')), 'reserve': expand(x.get('reserve_saturdays')),
@@ -112,7 +115,7 @@ def base_day(cal, key, d):
         n = nth_saturday(d)
         if k in c['reserve']:
             return 'closed', 'Saturday (' + c['reserve'][k] + ')'
-        if court in ('bhc', 'dhc') and (n == 2 or (court == 'bhc' and n == 4)):
+        if court in ('bhc', 'dhc', 'khc') and (n == 2 or (court == 'bhc' and n == 4)):
             return 'closed', f'{"2nd" if n == 2 else "4th"} Saturday (holiday)'
         return 'closed', 'Saturday (not a court working day)'
     if k in c['vacations']:
@@ -501,6 +504,28 @@ def dhc_lists():
     return have
 
 
+def khc_lists(bench, days, halls=('1', '2', '3', '4')):
+    """Dates for which Karnataka HC cause lists are out at one bench. The search works per court hall, so a few
+    halls are tried; finding none proves nothing (those judges may be on leave), so only finds are returned."""
+    import urllib.parse, urllib.request
+    op = collect.opener()
+    have = set()
+    for d in days:
+        dmy = d.strftime('%d/%m/%Y')
+        for ch in halls:
+            q = f'flg::2|so::3|bench::{bench}|SearchType::1|keyWord::{ch}|fromDt::{dmy}|toDt::{dmy}|radioc::D'
+            req = urllib.request.Request(KHC + 'encrypt.php', data=urllib.parse.urlencode({'url': q}).encode(),
+                                         headers={'User-Agent': collect.UA, 'X-Requested-With': 'XMLHttpRequest',
+                                                  'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'})
+            with op.open(req, timeout=40) as r:
+                tok = collect.clean(r.read().decode('utf-8', 'replace'))
+            t = collect.clean(collect.get(op, KHC + 'causeListSearchResp.php?dataset=' + tok, tries=2))
+            if re.search(r'(?i)court\s*hall\s*no', t) and re.search(r'(?i)cause\s*list\s*no', t):
+                have.add(iso(d))
+                break
+    return have
+
+
 # ---------------------------------------------------------------- layer 5: today's board
 def board_moving(key, today):
     path = f'data/{today.strftime("%Y/%m/%d")}/{key}.jsonl'
@@ -578,7 +603,7 @@ def main():
                         del m[k]
         auto = fresh
         save(f'{STATE}/calendars.json', auto)
-    cal = load_calendar({k: v for k, v in auto.items() if k in ('bhc', 'dhc', 'sc')})
+    cal = load_calendar({k: v for k, v in auto.items() if k in ('bhc', 'dhc', 'sc', 'khc')})
 
     seen = load(f'{STATE}/notices.json', {})
     if full:
@@ -638,6 +663,13 @@ def main():
             fresh['dhc'] = {iso(d): ('judges' if iso(d) in have else 'none') for d in check}
         except Exception as e:  # noqa: BLE001
             log('dhc lists failed', e)
+        for b in KHC_BENCHES:
+            try:
+                # only days the calendar says are not plain sitting days: lists then show a special sitting
+                odd = [d for d in check if out[f'khc-{b}'][iso(d)][0] != 'open']
+                fresh[f'khc-{b}'] = {d: 'judges' for d in khc_lists(b, odd)}
+            except Exception as e:  # noqa: BLE001
+                log('khc lists', b, 'failed', e)
         for k, v in fresh.items():
             lists.setdefault(k, {}).update(v)
         lists = {k: {d: x for d, x in v.items() if d >= iso(today)} for k, v in lists.items()}
@@ -660,7 +692,7 @@ def main():
                 out[key][d] = ['closed', 'No judges\' cause list for today', 'causelist']
 
     for key in COURTS:
-        if key != 'sc' and board_moving(key, today):
+        if key != 'sc' and not key.startswith('khc') and board_moving(key, today):
             s, why, by = out[key][iso(today)]
             if s != 'open':
                 out[key][iso(today)] = ['open', 'Display board is moving' + (f' (expected: {why})' if why else ''), 'board']
