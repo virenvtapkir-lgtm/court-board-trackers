@@ -17,6 +17,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 MAILBOX = 'https://ntfy.sh/bw-subs-88e9964e5ca5681a'
 APP = 'https://board-watch.github.io/app/'
 BENCH = {'B': 'Bombay', 'A': 'Aurangabad', 'N': 'Nagpur', 'G': 'Goa', 'K': 'Kolhapur'}
+KHC_BENCH = {'B': 'Bengaluru', 'D': 'Dharwad', 'K': 'Kalaburagi'}
 RANK = {'near': 1, 'close': 2, 'now': 3}
 CLOSE = 3
 MAX_SUBS = 2000
@@ -63,14 +64,15 @@ def read_mailbox(key):
 
 
 def reg_pos(seq, g):
-    """Where a Bombay list has got to in its ordinary run: items called again from earlier (kept back,
-    recalled) don't move it back, and a big jump ahead counts once the board carries on from there."""
+    """Where a Bombay list has got to in its ordinary run."""
+    return run_pos([q[1] for q in (grp('bhc', x[1]) for x in seq) if q and q[0] == g])
+
+
+def run_pos(nums):
+    """Where a list has got to in its ordinary run: items called again from earlier (kept back, recalled) don't
+    move it back, and a big jump ahead counts once the board carries on from there."""
     reg = pend = None
-    for x in seq:
-        q = grp('bhc', x[1])
-        if not q or q[0] != g:
-            continue
-        n = q[1]
+    for n in nums:
         if pend is not None:
             if n > pend:
                 reg = pend
@@ -82,8 +84,14 @@ def reg_pos(seq, g):
     return reg
 
 
+def num(v):
+    m = re.match(r'^\D{0,3}?(\d{1,4})', str(v or '').strip())
+    return int(m.group(1)) if m and int(m.group(1)) > 0 else None
+
+
 def grp(c, v):
-    """Item number groups: Bombay 900+ supplementary, 500s production, else regular; Delhi letter + number."""
+    """Item number groups: Bombay 900+ supplementary, 500s production, else regular; Delhi letter + number.
+    (Karnataka and the Supreme Court use plain numbers: see judge_khc and judge_sc.)"""
     v = str(v or '').strip().upper()
     if c == 'dhc':
         m = re.match(r'^([A-Z]*)\s*(\d+)$', v)
@@ -117,9 +125,68 @@ def dhc_rows(day):
         return []
 
 
+def gap_alert(where, item, gap, cur_s, m):
+    near = max(1, min(30, int(m.get('near') or 10)))
+    who = m.get('n') or ''
+    if gap == 0:
+        return ('now', where + ': your item ' + item + ' is ON NOW', (who + '\n' if who else '') + 'Go to court now.')
+    if 0 < gap <= CLOSE:
+        return ('close', where + ': ' + str(gap) + ' to go to item ' + item, (who + '\n' if who else '') + 'Board at item ' + cur_s + '. Very close.')
+    if 0 < gap <= near:
+        return ('near', where + ': ' + str(gap) + ' to go to item ' + item, (who + '\n' if who else '') + 'Board at item ' + cur_s + '.')
+    return None
+
+
+def judge_khc(m, today, boards):
+    """Karnataka: a court hall goes through its cause lists (List No. 1, 2, ...) one after another; the matter
+    carries its list number (l, 1 if not given) and its serial number on that list (i)."""
+    b = m.get('b') if m.get('b') in KHC_BENCH else 'B'
+    d = boards.get('khc-' + b)
+    me, lst = num(m.get('i')), num(m.get('l')) or 1
+    room = str(m.get('r') or '').upper()
+    if not d or d.get('date') != today or not me or not room:
+        return None
+    ct = (d.get('courts') or {}).get(room)
+    if not ct or ct.get('state') != 'sit' or not ct.get('seq'):
+        return None
+    last = ct['seq'][-1]
+    if last[1] != lst:
+        return None
+    pos = run_pos([x[2] for x in ct['seq'] if x[1] == lst])
+    if last[2] == me:
+        pos = me
+    where = 'Karnataka HC · ' + KHC_BENCH[b] + ' · Hall ' + room + ('' if lst == 1 else ' · List ' + str(lst))
+    return gap_alert(where, str(me), me - (pos or last[2]), str(pos or last[2]), m)
+
+
+def judge_sc(m, today, boards):
+    d = boards.get('sc')
+    me, room = num(m.get('i')), str(m.get('r') or '').upper().replace('COURT', '').strip()
+    if not d or d.get('date') != today or not me or not room:
+        return None
+    ct = (d.get('courts') or {}).get(room)
+    if not ct or not ct.get('seq') or re.search(r'NOT IN SESSION', ct.get('state') or '', re.I):
+        return None
+    where = 'Supreme Court · ' + ('' if room.startswith('RC') else 'Court ') + room
+    last = ct['seq'][-1]
+    cur, st = num(last[1]), str(last[2] or '').upper()
+    if cur == me and re.search(r'PASS', st) and not re.search(r'HEAR', st):
+        return ('kept', where + ': item ' + str(me) + ' passed over', 'It may be called again later. Stay close.')
+    pos = run_pos([n for n in (num(x[1]) for x in ct['seq'] if not re.search(r'MENTION', str(x[2]), re.I)) if n])
+    if cur == me:
+        pos = me
+    if pos is None:
+        return None
+    return gap_alert(where, str(me), me - pos, str(pos), m)
+
+
 def judge(m, today, boards):
     """(level, title, body) for one matter, or None."""
     c, item = m.get('c'), str(m.get('i') or '').strip().upper()
+    if c == 'khc':
+        return judge_khc(m, today, boards)
+    if c == 'sc':
+        return judge_sc(m, today, boards)
     me = grp(c, item)
     if not me:
         return None
@@ -158,16 +225,7 @@ def judge(m, today, boards):
         rp = reg_pos(ct['seq'], me[0])
         if rp is not None and rp > pos and cur[1] != me[1]:
             pos, cur_s = rp, str(rp)  # an earlier item called again: count from where the list has reached
-    gap = me[1] - pos
-    near = max(1, min(30, int(m.get('near') or 10)))
-    who = m.get('n') or ''
-    if gap == 0:
-        return ('now', where + ': your item ' + item + ' is ON NOW', (who + '\n' if who else '') + 'Go to court now.')
-    if 0 < gap <= CLOSE:
-        return ('close', where + ': ' + str(gap) + ' to go to item ' + item, (who + '\n' if who else '') + 'Board at item ' + cur_s + '. Very close.')
-    if 0 < gap <= near:
-        return ('near', where + ': ' + str(gap) + ' to go to item ' + item, (who + '\n' if who else '') + 'Board at item ' + cur_s + '.')
-    return None
+    return gap_alert(where, item, me[1] - pos, cur_s, m)
 
 
 def main():
@@ -190,6 +248,9 @@ def main():
     boards = {'dhc': dhc_rows(day)}
     for b in BENCH:
         boards['bhc-' + b] = load_json(f'progress/bhc-{b}.json')
+    for b in KHC_BENCH:
+        boards['khc-' + b] = load_json(f'progress/khc-{b}.json')
+    boards['sc'] = load_json('progress/sc.json')
     sent = 0
     for s in subs:
         sid = hashlib.sha256(s['id'].encode()).hexdigest()[:16]
@@ -203,7 +264,7 @@ def main():
             if not res:
                 continue
             level, title, body = res
-            mk = hashlib.sha256((s['id'] + '|' + json.dumps([m.get('c'), m.get('b'), m.get('r'), m.get('i'), m.get('j')])).encode()).hexdigest()[:16]
+            mk = hashlib.sha256((s['id'] + '|' + json.dumps([m.get('c'), m.get('b'), m.get('r'), m.get('i'), m.get('j')] + ([m.get('l')] if m.get('l') else []))).encode()).hexdigest()[:16]
             have = st['sent'].get(mk, {})
             if level == 'kept':
                 if have.get('kept'):

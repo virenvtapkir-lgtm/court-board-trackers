@@ -135,6 +135,8 @@ def main():
     for path in sorted(glob.glob('data/*/*/*/*.jsonl')):
         y, m, d, f = path.split(os.sep)[-4:]
         board = f[:-6]; date = f'{y}-{m}-{d}'
+        if not (board.startswith('bhc-') or board == 'dhc'):
+            continue  # Karnataka and Supreme Court boards carry no judges' names: no judge stats from them yet
         with open(path) as fh:
             lines = [json.loads(x) for x in fh if x.strip()]
         if not lines: continue
