@@ -94,7 +94,67 @@ def dhc_board():
         rows.append({'cr': clean(str(d.get('disp_court_no') or d.get('court_no'))), 'no': d.get('court_no'),
                      'item': clean(str(d.get('item') or '')), 'case': clean(d.get('case_no')),
                      'judges': clean(str(d.get('judge_name') or '').replace('|', ' & '))})
+    try:
+        dhc_progress(op, rows)
+    except Exception as e:  # noqa: BLE001
+        print('dhc progress FAILED', e, file=sys.stderr)
     return {'rows': rows}
+
+
+def dhc_progress(op, rows):
+    """progress/dhc.json for the BoardWatch app: each sitting court's own record of the day from the Delhi
+    board's history (every item shown, with OVER / PASSOVER / hearing and when it came on), so the app can tell
+    an item already heard or passed over from one not reached. Only courts whose board has changed since the
+    last round are read again.
+    {"date", "updated", "courts": {"<court>": {"judges", "item", "seq": [["HH:MM", "A12", "O|P|H"], ...], "hi"}}}"""
+    now = datetime.now(IST)
+    path = 'progress/dhc.json'
+    try:
+        with open(path) as fh:
+            old = json.load(fh)
+        if old.get('date') != now.strftime('%Y-%m-%d'):
+            old = {}
+    except Exception:  # noqa: BLE001
+        old = {}
+    prev = old.get('courts') or {}
+    courts, todo = {}, []
+    for r in rows:
+        live = r['item'] and not re.match(r'^[X*]', r['item'])
+        p = prev.get(r['cr']) or {}
+        courts[r['cr']] = {'judges': r['judges'], 'item': r['item'], 'case': r['case'], 'seq': p.get('seq') or [], 'hi': p.get('hi')}
+        if live and r.get('no') is not None and (p.get('hi') != r['item'] or not p.get('seq')):
+            todo.append(r)
+    day = now.strftime('%Y-%m-%d')
+
+    def hist(r):
+        j = json.loads(get(op, f'{DHC}/app/physical-display-board-detail/{r["no"]}?draw=1&start=0&length=-1',
+                           {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json'}, tries=1, timeout=20))
+        seq = []
+        for d in j.get('data') or []:
+            if str(d.get('date_list') or day)[:10] != day or not d.get('dt_start'):
+                continue
+            it = clean(str(d.get('item_no') or d.get('item') or '')).upper()
+            res = clean(str(d.get('result') or '')).upper()
+            seq.append([str(d['dt_start'])[11:16], it, 'P' if 'PASS' in res else 'O' if 'OVER' in res else 'H', str(d['dt_start'])])
+        seq.sort(key=lambda x: x[3])
+        return r['cr'], [x[:3] for x in seq]
+
+    def safe(r):
+        try:
+            return hist(r)
+        except Exception:  # noqa: BLE001
+            return r['cr'], None  # keep the last record for this court
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for cr, seq in ex.map(safe, todo):
+            if seq is not None:
+                courts[cr]['seq'] = seq
+                courts[cr]['hi'] = courts[cr]['item']  # board item when the record was read
+            # else keep the last record; it is read again next round
+    os.makedirs('progress', exist_ok=True)
+    with open(path, 'w') as fh:
+        json.dump({'date': day, 'updated': now.strftime('%H:%M'), 'courts': courts}, fh, ensure_ascii=False, separators=(',', ':'))
+    print('progress dhc', len(todo), 'courts read again')
 
 
 def khc_boards():

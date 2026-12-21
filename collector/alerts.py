@@ -217,6 +217,15 @@ def judge(m, today, boards):
             return None
         where = 'Delhi HC · Court ' + room
         cur_s = str(r.get('item') or '')
+        # the court's own record of the day (progress/dhc.json): an item already heard gets no alert, and an
+        # item passed over is said once (it is usually called again after lunch or once the supp list ends)
+        pg = boards.get('dhc-prog') or {}
+        ct = (pg.get('courts') or {}).get(str(r.get('cr', ''))) if pg.get('date') == today else None
+        mine = [x for x in (ct or {}).get('seq') or [] if str(x[1]).upper().replace(' ', '') == item.replace(' ', '')]
+        if mine and cur_s.upper().replace(' ', '') != item.replace(' ', ''):
+            if mine[-1][2] == 'P':
+                return ('kept', where + ': item ' + item + ' passed over', 'It may be called again later. Stay close.')
+            return None
     cur = grp(c, cur_s)
     if not cur or cur[0] != me[0]:
         return None
@@ -245,7 +254,7 @@ def main():
     if st.get('date') != today:
         st = {'date': today, 'sent': {}, 'dead': {}}
     subs = [s for s in read_mailbox(key) if s.get('d') == today and isinstance(s.get('push'), dict) and s.get('m')]
-    boards = {'dhc': dhc_rows(day)}
+    boards = {'dhc': dhc_rows(day), 'dhc-prog': load_json('progress/dhc.json')}
     for b in BENCH:
         boards['bhc-' + b] = load_json(f'progress/bhc-{b}.json')
     for b in KHC_BENCH:

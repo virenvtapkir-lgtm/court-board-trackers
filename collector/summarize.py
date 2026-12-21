@@ -132,6 +132,7 @@ def main():
     now = datetime.now(IST)
     today, now_m = now.strftime('%Y-%m-%d'), now.hour * 60 + now.minute
     seed(days)
+    sat = defaultdict(dict)  # board -> date -> number of judges/benches seen on the board
     for path in sorted(glob.glob('data/*/*/*/*.jsonl')):
         y, m, d, f = path.split(os.sep)[-4:]
         board = f[:-6]; date = f'{y}-{m}-{d}'
@@ -152,10 +153,22 @@ def main():
             st['full'] = seen <= 645 and bool(st.get('items', 0) >= 3 or st.get('moved', 0) >= 3) and (
                 date < today or (now_m - st['rise'] >= 60 and now_m >= lunch_to + 30))
             days[board + '|' + j][date] = st
+        sat[board][date] = sum(1 for j in per if j)
+    # a limited sitting (a Saturday or holiday with only a few special benches) says little about a judge's
+    # usual day: the court often rises early. A day counts as limited when fewer than a third of the board's
+    # usual number of benches sat (the busiest day on record), and is left out of the rising time and pace.
+    for board, dd in sat.items():
+        top = max(dd.values() or [0])
+        for date, n in dd.items():
+            if top >= 6 and n * 3 < top:
+                for key, kd in days.items():
+                    if key.startswith(board + '|') and date in kd:
+                        kd[date]['limited'] = True
+                        kd[date]['full'] = False
     out = {}
     for key, dd in sorted(days.items()):
         dd = dict(sorted(dd.items())[-30:])
-        v = list(dd.values())
+        v = [s for s in dd.values() if not s.get('limited')] or list(dd.values())
         rate = [s['moved'] * 60 / s['span'] for s in v if s.get('moved') and s.get('span', 0) >= 60]
         out[key] = {
             'days': len(v),
@@ -195,7 +208,7 @@ def pace_summary(days, now):
     movement, and the usual start and rising time over the days where those were seen."""
     out = {}
     for key, dd in days.items():
-        v = [s for _, s in sorted(dd.items())[-30:]]
+        v = [s for _, s in sorted(dd.items())[-30:] if not s.get('limited')]
         pv = [s for s in v if s.get('items', 0) >= 5 and s.get('busy', 0) >= 45]
         rv = [s['rise'] for s in v if s.get('full')]
         # start: when the board first moved (the first item is often put up well before the court sits)
@@ -208,7 +221,9 @@ def pace_summary(days, now):
             e['n'] = len(pv)
             e['mpi'] = round(med([s['busy'] / s['items'] for s in pv]), 1)
             e['perDay'] = round(med([s['items'] for s in pv]))
-        if rv:
+        # one day's rising time is too little to go on (a division bench may rise early so its judges can
+        # sit singly): the usual rising time needs at least two full days
+        if len(rv) >= 2:
             e['rn'] = len(rv); e['rises'] = hhmm(med(rv)); e['latest'] = hhmm(max(rv))
         if sv:
             e['sn'] = len(sv); e['start'] = hhmm(med(sv))
