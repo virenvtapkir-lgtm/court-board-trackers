@@ -15,6 +15,9 @@ KHC = 'https://judiciary.karnataka.gov.in'
 KHC_BENCHES = {'B': 'bengaluru', 'D': 'dharwad', 'K': 'kalaburagi'}
 SCI = 'https://cdb.sci.gov.in'
 SC_COURTS = list(range(1, 20)) + [21, 22]
+# GitHub's servers can't reach the Karnataka and SC sites (every try times out), so BoardWatch trackers running
+# on those sites pass on the public board through this mailbox (see relay_boards)
+RELAY = 'https://ntfy.sh/bw-boards-286e739670f2c59a'
 UA = 'Mozilla/5.0 (court-board-snapshot)'
 
 # the Bombay HC server needs legacy TLS renegotiation
@@ -150,6 +153,57 @@ def sc_board():
     return {'rows': rows, 'notify': [clean(x) for x in j.get('notifyList') or [] if clean(x)]}
 
 
+def relay_boards():
+    """Boards passed on by BoardWatch trackers open on the Karnataka HC and Supreme Court sites, at most every 2
+    minutes each, as 'bwb1:' + JSON. Karnataka {c: 'khc', r: [[bench, hall, list, sl, case, stage] when sitting,
+    [bench, hall] for No Session]} (halls not listed: No Sitting); SC {c: 'sc', r: [[court, item, status, case, msg]
+    when sitting, [court] when not], n: [board notices]}. The newest well-formed one from the last 10 minutes is used."""
+    req = urllib.request.Request(RELAY + '/json?poll=1&since=10m', headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        lines = r.read().decode('utf-8', 'replace').splitlines()
+    best = {}
+    for line in lines:
+        try:
+            m = json.loads(line)
+            if m.get('event') != 'message' or not str(m.get('message', '')).startswith('bwb1:'):
+                continue
+            j = json.loads(m['message'][5:])
+            if j.get('c') in ('khc', 'sc') and isinstance(j.get('r'), list) and m.get('time', 0) >= best.get(j['c'], (0,))[0]:
+                best[j['c']] = (m['time'], j)
+        except Exception:  # noqa: BLE001
+            continue
+    s = lambda v, n=60: clean(str(v if v is not None else ''))[:n]
+    out = {}
+    if 'khc' in best:
+        boards = {b: [] for b in KHC_BENCHES}
+        for x in best['khc'][1]['r'][:300]:
+            if not isinstance(x, list) or len(x) < 2 or x[0] not in KHC_BENCHES or not s(x[1], 6):
+                continue
+            if len(x) >= 6 and str(x[3]).isdigit() and int(x[3]) > 0:
+                boards[x[0]].append({'cr': s(x[1], 6).upper(), 'state': 'sit', 'list': int(x[2]) if str(x[2]).isdigit() else 1,
+                                     'sl': int(x[3]), 'case': s(x[4]), 'stage': 'O' if s(x[5], 2) == '0' else s(x[5], 2)})
+            else:
+                boards[x[0]].append({'cr': s(x[1], 6).upper(), 'state': 'noses'})
+        for b, rows in boards.items():
+            if rows:
+                out[f'khc-{b}'] = {'rows': rows}
+    if 'sc' in best:
+        rows = []
+        for x in best['sc'][1]['r'][:40]:
+            if not isinstance(x, list) or not x or not re.fullmatch(r'(RC)?\d{1,2}', s(x[0], 4)):
+                continue
+            if len(x) >= 4 and s(x[1], 8):
+                r = {'cr': s(x[0], 4), 'item': s(x[1], 8), 'st': s(x[2], 30), 'case': s(x[3])}
+                if len(x) > 4 and s(x[4], 300):
+                    r['msg'] = s(x[4], 300)
+            else:
+                r = {'cr': s(x[0], 4), 'item': '', 'st': 'NOT IN SESSION', 'case': ''}
+            rows.append(r)
+        if rows:
+            out['sc'] = {'rows': rows, 'notify': [s(n, 300) for n in (best['sc'][1].get('n') or [])[:10] if s(n, 300)]}
+    return out
+
+
 def save(name, snap, now):
     d = os.path.join('data', now.strftime('%Y/%m/%d'))
     os.makedirs(d, exist_ok=True)
@@ -176,6 +230,7 @@ def main():
     now = datetime.now(IST)
     jobs = [(f'bhc-{b}', (lambda b=b: bhc_board(b))) for b in BENCHES] + [('dhc', dhc_board), ('sc', sc_board)]
     jobs.append(('khc', lambda: {f'khc-{b}': v for b, v in khc_boards().items()}))  # one page, three boards
+    jobs.append(('relay', relay_boards))  # Karnataka and SC boards passed on by trackers
     try:
         with open(FAILS) as fh:
             fails = json.load(fh)
@@ -203,6 +258,9 @@ def main():
             print(name, 'FAILED', err, file=sys.stderr)
             continue
         fails.pop(name, None)
+        if not snaps:
+            print(name, 'nothing new')
+            continue
         if 'rows' in snaps:
             snaps = {name: snaps}
         for n, snap in snaps.items():
