@@ -77,8 +77,8 @@ def run_pos(nums):
             if n > pend:
                 reg = pend
             pend = None
-        if reg is None or reg < n <= reg + 15:
-            reg = n
+        if reg is None or reg < n <= reg + 15 or (reg >= 300 and n < reg - 150):
+            reg = n  # a drop from 300+ to far below is another list starting (Goa once ran 401-418 first)
         elif n > reg:
             pend = n
     return reg
@@ -101,6 +101,40 @@ def grp(c, v):
         return None
     n = int(m.group(1))
     return ('S' if n >= 900 else 'P' if n >= 500 else 'R', n)
+
+
+MSG_TIME = r'\d{1,2}(?:[.:]\d{2})?\s*[ap]\.?\s*m\.?'
+
+
+def msg_nums(t):
+    t = re.sub(MSG_TIME, ' ', t, flags=re.I)
+    t = re.sub(r'cr\.?\s*no\.?\s*\d+[a-z]?', ' ', t, flags=re.I)
+    t = re.sub(r'\d{1,2}[./-]\d{1,2}[./-]\d{2,4}', ' ', t)
+    t = re.sub(r'\d{1,2}(?:st|nd|rd|th)?[\s./-]*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:[\s,./-]*\d{4})?', ' ', t, flags=re.I)
+    out = []
+    for a, b, c in re.findall(r'(\d{1,3})\s*(?:to|-|\u2013|till|upto)\s*(\d{1,3})|(\d{1,3})', t, flags=re.I):
+        out.extend(range(int(a), int(b) + 1) if a else [int(c)])
+    return [n for n in out if n > 0]
+
+
+def msg_adj_kb(msgs, item):
+    """('adj' | 'kb' | None) for a Bombay item, from the court messages ("SR. NO. 6,22,42 ARE ADJ.", "KB 9, 10",
+    "Kept back matters Sr. Nos. 901, 5 will be taken up at 2.30 p.m.", "Sr No 23 is not adjourned")."""
+    adj, un, kb = set(), set(), set()
+    for m in msgs:
+        t = m[1] if isinstance(m, (list, tuple)) else str(m)
+        if re.search(r'discharg', t, re.I):
+            continue
+        for seg in re.split(r';|\.\s+(?=(?:sr|item|serial|matter)s?\b)|,\s*(?=sr\b)', t, flags=re.I):
+            k = re.search(r'\bK\.?\s?B\.?(?=\W|$)|kept[\s-]*back', seg, re.I)
+            pre, post = (seg[:k.start()], seg[k.start():]) if k else (seg, '')
+            if re.search(r'\bnot\s+(?:be\s+)?adj', pre, re.I):
+                un.update(msg_nums(pre))
+            elif re.search(r'\badj(?:\b|\.|ourn)', pre, re.I):
+                adj.update(msg_nums(pre))
+            if post and not re.search(r'\bnot\b', post, re.I):
+                kb.update(msg_nums(post))
+    return 'adj' if item in adj and item not in un else 'kb' if item in kb else None
 
 
 def surname(j):
@@ -207,7 +241,10 @@ def judge(m, today, boards):
             return None
         where = ('' if b == 'B' else BENCH[b] + ' · ') + 'Court ' + room
         cur_s = str(ct['seq'][-1][1])
-        if any(str(k).strip() == item for k in ct.get('kb') or []):
+        said = msg_adj_kb(ct.get('msgs') or [], me[1])
+        if said == 'adj':
+            return None  # adjourned by a court message: no "near" alerts for it
+        if said == 'kb' or any(str(k).strip() == item for k in (ct['kbNow'] if 'kbNow' in ct else ct.get('kb')) or []):
             return ('kept', where + ': item ' + item + ' kept back', ct.get('coram', ''))
     else:
         rows = boards.get('dhc') or []

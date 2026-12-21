@@ -71,8 +71,10 @@ def bhc_board(bn):
     if not at or at.group(1)[0].upper() != bn:
         raise RuntimeError(f'bench {bn}: page shows {at.group(1) if at else "no bench"}')
     rows = []
-    for card in re.findall(r'<div[^>]*class="[^"]*\bcard1\b[^"]*"[^>]*>(.*?)</div>\s*</div>', page, re.S):
-        cells = [clean(c) for c in re.findall(r'<div[^>]*>(.*?)</div>', card, re.S)]
+    # each board row is <div class="card1"> holding five <div class="card1-item"><span class="value">..</span></div>
+    # (court room, item, case, coram, kept back); split on the row divs so the last cell (kept back) is not lost
+    for card in re.split(r'<div[^>]*class="card1"[^>]*>', page)[1:]:
+        cells = [clean(c) for c in re.findall(r'<span[^>]*class="value"[^>]*>(.*?)</span>', card.split('class="card1"')[0], re.S)[:5]]
         if len(cells) >= 4 and cells[1].isdigit():
             kb = [int(x) for x in re.findall(r'\d+', cells[4])] if len(cells) > 4 else []
             rows.append({'cr': cells[0], 'sr': int(cells[1]), 'case': cells[2], 'coram': cells[3], 'kb': kb})

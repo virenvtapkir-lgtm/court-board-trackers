@@ -2,7 +2,7 @@
 
 Trackers opened late in the day read this to fill in what happened before they were opened (items taken up,
 kept-back items, fixed-time matters). It holds only what the public display board showed: no one's matters.
-{"date": "YYYY-MM-DD", "updated": "HH:MM", "courts": {"<court room>": {"coram": "...", "seq": [["HH:MM", item], ...], "kb": [...], "msgs": [["HH:MM", text], ...]}}}
+{"date": "YYYY-MM-DD", "updated": "HH:MM", "courts": {"<court room>": {"coram": "...", "seq": [["HH:MM", item], ...], "kb": [...], "kbNow": [...], "msgs": [["HH:MM", text], ...]}}}
 Court messages are kept for the day even after the board drops them (a discharge still holds).
 progress/dhc.json (Delhi HC) is written by collect.py from the Delhi board's own day history.
 
@@ -37,6 +37,7 @@ def main():
                     for k in r.get('kb') or []:
                         if k not in c['kb']:
                             c['kb'].append(k)
+                    c['kbNow'] = list(r.get('kb') or [])  # the kept-back list on the latest board (kb = every item kept back today)
                 for m in snap.get('msgs') or []:
                     c = next((v for k, v in courts.items() if k.upper() == m['cr'].upper()), None)
                     if c is not None and not any(x[1] == m['text'] for x in c['msgs']):
