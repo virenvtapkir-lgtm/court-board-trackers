@@ -4,6 +4,7 @@ Each run appends one line per board to data/YYYY/MM/DD/<board>.jsonl when the bo
 last saved line. Only public display-board data is stored. Standard library only.
 """
 import gzip, html, http.cookiejar, json, os, re, ssl, sys, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -34,11 +35,11 @@ def opener(follow=True):
     return op
 
 
-def get(op, url, headers=None, tries=3):
+def get(op, url, headers=None, tries=3, timeout=40):
     for a in range(tries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, **(headers or {})})
-            with op.open(req, timeout=40) as r:
+            with op.open(req, timeout=timeout) as r:
                 b = r.read()
                 if r.headers.get('Content-Encoding') == 'gzip':
                     b = gzip.decompress(b)
@@ -97,7 +98,7 @@ def khc_boards():
     """All three Karnataka benches are on one page, one tab each. A row per court hall: state sit / noses (No
     Session) / nosit (No Sitting); when sitting, the cause list number, the serial number on it, case and stage
     (O orders, A admission, H hearing). On days the court does not sit the page keeps the last sitting day's board."""
-    page = get(opener(), f'{KHC}/display_board_bench.php')
+    page = get(opener(), f'{KHC}/display_board_bench.php', tries=1, timeout=20)
     out = {}
     for b, tab in KHC_BENCHES.items():
         i = page.find(f'id="{tab}"')
@@ -126,11 +127,11 @@ def sc_board():
     PASSOVER /HEARING = recalled, MENTIONING, OVER), case number and court message, and the board's notices."""
     op = opener()
     try:
-        get(op, f'{SCI}/', tries=1)  # session cookie, as a browser would have
+        get(op, f'{SCI}/', tries=1, timeout=15)  # session cookie, as a browser would have
     except Exception:  # noqa: BLE001
         pass
     j = json.loads(get(op, f'{SCI}/index.php?courtListCsv={",".join(map(str, SC_COURTS))}&request=display_full&requestType=ajax',
-                       {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'Referer': f'{SCI}/'}))
+                       {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json', 'Referer': f'{SCI}/'}, tries=1, timeout=20))
     rows = []
     for d in j.get('listedItemDetails') or []:
         name = clean(str(d.get('court_name') or '')).upper().replace(' ', '')
@@ -166,22 +167,52 @@ def save(name, snap, now):
     return True
 
 
+# a board that keeps failing is tried only every 30 minutes, so one unreachable site never holds up the others
+# (kept in the working folder for the run, not published)
+FAILS = '.board-fails.json'
+
+
 def main():
     now = datetime.now(IST)
     jobs = [(f'bhc-{b}', (lambda b=b: bhc_board(b))) for b in BENCHES] + [('dhc', dhc_board), ('sc', sc_board)]
     jobs.append(('khc', lambda: {f'khc-{b}': v for b, v in khc_boards().items()}))  # one page, three boards
-    failed = 0
-    for name, fn in jobs:
+    try:
+        with open(FAILS) as fh:
+            fails = json.load(fh)
+    except Exception:  # noqa: BLE001
+        fails = {}
+    due = [(n, fn) for n, fn in jobs if fails.get(n, [0])[0] < 3 or time.time() - fails[n][1] >= 1800]
+    for n, _ in jobs:
+        if (n, _) not in due:
+            print(n, 'skipped: failing, next try within 30 minutes')
+
+    def run(job):
         try:
-            snaps = fn()
-            if 'rows' in snaps:
-                snaps = {name: snaps}
-            for n, snap in snaps.items():
-                print(n, len(snap['rows']), 'rows', 'saved' if save(n, snap, now) else 'unchanged')
+            return job[0], job[1](), None
         except Exception as e:  # noqa: BLE001
+            return job[0], None, e
+
+    # all boards at once: a slow court site doesn't delay the others
+    with ThreadPoolExecutor(max_workers=len(due) or 1) as ex:
+        results = list(ex.map(run, due))
+    failed = 0
+    for name, snaps, err in results:
+        if err is not None:
             failed += 1
-            print(name, 'FAILED', e, file=sys.stderr)
-    sys.exit(1 if failed == len(jobs) else 0)
+            fails[name] = [fails.get(name, [0])[0] + 1, time.time()]
+            print(name, 'FAILED', err, file=sys.stderr)
+            continue
+        fails.pop(name, None)
+        if 'rows' in snaps:
+            snaps = {name: snaps}
+        for n, snap in snaps.items():
+            print(n, len(snap['rows']), 'rows', 'saved' if save(n, snap, now) else 'unchanged')
+    try:
+        with open(FAILS, 'w') as fh:
+            json.dump(fails, fh)
+    except Exception:  # noqa: BLE001
+        pass
+    sys.exit(1 if due and failed == len(due) else 0)
 
 
 if __name__ == '__main__':
