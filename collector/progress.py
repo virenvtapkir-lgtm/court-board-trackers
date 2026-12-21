@@ -4,6 +4,7 @@ Trackers opened late in the day read this to fill in what happened before they w
 kept-back items, fixed-time matters). It holds only what the public display board showed: no one's matters.
 {"date": "YYYY-MM-DD", "updated": "HH:MM", "courts": {"<court room>": {"coram": "...", "seq": [["HH:MM", item], ...], "kb": [...], "msgs": [["HH:MM", text], ...]}}}
 Court messages are kept for the day even after the board drops them (a discharge still holds).
+progress/dhc.json (Delhi HC) is written by collect.py from the Delhi board's own day history.
 
 Also progress/khc-<bench>.json (Karnataka HC, Bengaluru B / Dharwad D / Kalaburagi K) and progress/sc.json (Supreme
 Court), read by the BoardWatch app and phone alerts:
